@@ -1,0 +1,10 @@
+---
+/** Kolom label kiri yang menempel saat di-scroll. */
+interface Props { title: string; headingId?: string | undefined; desc?: string | undefined; link?: { href: string; text: string } | undefined }
+const { title, headingId, desc, link } = Astro.props;
+---
+<div class="rail">
+  <h2 id={headingId}>{title}</h2>
+  {desc && <p>{desc}</p>}
+  {link && <a class="lihat" href={link.href}>{link.text}</a>}
+</div>

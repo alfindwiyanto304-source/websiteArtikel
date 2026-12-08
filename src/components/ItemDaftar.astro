@@ -1,0 +1,12 @@
+---
+/** Baris daftar dengan gambar kecil (dipakai di "Wajib baca"; hasil cari memakai markup yang sama). */
+import Figure from './Figure.astro';
+import type { Article } from '../lib/content';
+import { artikelUrl } from '../lib/url';
+interface Props { article: Article }
+const { article: a } = Astro.props;
+---
+<li><a href={artikelUrl(a.slug)}>
+  <Figure src={a.cover.src} ratio="1/1" />
+  <span><span class="t">{a.title}</span><span class="meta">{a.rubrik.name} · {a.readingTime} menit baca</span></span>
+</a></li>

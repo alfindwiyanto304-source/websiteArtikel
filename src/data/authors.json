@@ -1,0 +1,80 @@
+[
+  {
+    "id": "sekar",
+    "order": 1,
+    "name": "Sekar Ayuningtyas",
+    "role": "Pemimpin Redaksi",
+    "email": "sekar@namamedia.id",
+    "bio": "Sekar memimpin redaksi sejak media ini berdiri. Sebelumnya ia sepuluh tahun menulis tentang desain dan budaya visual untuk majalah dan penerbit buku.",
+    "photo": {
+      "src": "https://picsum.photos/seed/tim-sekar/600/750",
+      "width": 600,
+      "height": 750
+    }
+  },
+  {
+    "id": "bima",
+    "order": 2,
+    "name": "Bima Prasetya",
+    "role": "Editor Karya",
+    "email": "bima@namamedia.id",
+    "bio": "Bima mengurus rubrik Karya dan membaca hampir semua kiriman yang masuk. Ia punya kelemahan pada poster cetak sablon dan papan nama toko lama.",
+    "photo": {
+      "src": "https://picsum.photos/seed/tim-bima/600/750",
+      "width": 600,
+      "height": 750
+    }
+  },
+  {
+    "id": "laras",
+    "order": 3,
+    "name": "Laras Wulandari",
+    "role": "Editor Sudut Pandang",
+    "email": "laras@namamedia.id",
+    "bio": "Laras menyunting esai dan wawancara panjang. Ia tertarik pada hubungan antara kerja kreatif, uang, dan kota.",
+    "photo": {
+      "src": "https://picsum.photos/seed/tim-laras/600/750",
+      "width": 600,
+      "height": 750
+    }
+  },
+  {
+    "id": "dimas",
+    "order": 4,
+    "name": "Dimas Anggara",
+    "role": "Penulis",
+    "email": "dimas@namamedia.id",
+    "bio": "Dimas menulis tentang fotografi, film, dan arsip. Ia juga mengelola seri Dari Kota ke Kota.",
+    "photo": {
+      "src": "https://picsum.photos/seed/tim-dimas/600/750",
+      "width": 600,
+      "height": 750
+    }
+  },
+  {
+    "id": "nadia",
+    "order": 5,
+    "name": "Nadia Rahma",
+    "role": "Penulis",
+    "email": "nadia@namamedia.id",
+    "bio": "Nadia menulis tentang ilustrasi, buku, dan komunitas. Ia yang paling sering pulang dari pasar zine dengan tas penuh.",
+    "photo": {
+      "src": "https://picsum.photos/seed/tim-nadia/600/750",
+      "width": 600,
+      "height": 750
+    }
+  },
+  {
+    "id": "raka",
+    "order": 6,
+    "name": "Raka Mahendra",
+    "role": "Desainer & Fotografer",
+    "email": "raka@namamedia.id",
+    "bio": "Raka merancang tampilan situs dan memotret sebagian besar liputan studio kami.",
+    "photo": {
+      "src": "https://picsum.photos/seed/tim-raka/600/750",
+      "width": 600,
+      "height": 750
+    }
+  }
+]

@@ -1,0 +1,16 @@
+---
+/** Tombol bagikan. Dirender dengan URL kanonik, lalu disesuaikan dengan alamat di browser. */
+interface Props { title: string; style?: string }
+const { title, style } = Astro.props;
+const u = encodeURIComponent(new URL(Astro.url.pathname.replace(/(?<=.)\/$/, ''), Astro.site).href);
+const t = encodeURIComponent(title);
+---
+<div class="share" style={style} data-judul={title}>
+  <a href="#" data-salin>Salin tautan</a>
+  <a data-bagi="wa" href={`https://wa.me/?text=${t}%20${u}`} target="_blank" rel="noopener">WhatsApp</a>
+  <a data-bagi="x" href={`https://x.com/intent/post?text=${t}&url=${u}`} target="_blank" rel="noopener">X</a>
+  <a data-bagi="email" href={`mailto:?subject=${t}&body=${u}`}>Email</a></div>
+
+<script>
+  import '../scripts/share';
+</script>

@@ -1,0 +1,106 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleBody from '../../components/ArticleBody.astro';
+import Card from '../../components/Card.astro';
+import Figure from '../../components/Figure.astro';
+import ShareLinks from '../../components/ShareLinks.astro';
+import Tags from '../../components/Tags.astro';
+import { NAMA } from '../../config';
+import { getArticles, type Article } from '../../lib/content';
+import { penulisUrl, rubrikUrl, seriUrl, topikUrl } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const semua = await getArticles();
+  return semua.map((a) => {
+    /* kartu terkait: dari tag yang sama, lalu rubrik yang sama, lalu sisanya */
+    const lain = semua.filter((x) => x.slug !== a.slug);
+    const terkait = [...new Set([
+      ...lain.filter((x) => x.tags.some((t) => a.tags.includes(t))),
+      ...lain.filter((x) => x.rubrik.id === a.rubrik.id),
+      ...lain,
+    ])].slice(0, 4);
+    return { params: { slug: a.slug }, props: { article: a, terkait } };
+  });
+}
+
+interface Props { article: Article; terkait: Article[] }
+const { article: a, terkait } = Astro.props;
+const { Content } = await render(a.entry);
+const standfirst = a.tanya ? `“${a.tanya}” — ${a.deck}` : a.deck;
+const tag = a.tags[0]!;
+---
+
+<Base page="artikel" title={`${a.title} — ${NAMA}`} description={standfirst} image={a.cover.src} type="article">
+  <article id="artikel">
+    <div class="wrap">
+      <div class="art">
+        <figure class="art-hero"><Figure src={a.cover.src} ratio="3/2" /></figure>
+
+        <header class="art-head">
+          <a class="label rubrik" href={rubrikUrl(a.rubrik.id)}>{a.rubrik.name}</a>
+          {a.sponsored && <p class="sponsor-note">Konten Bersponsor</p>}
+          <h1 id="judul-artikel">{a.title}</h1>
+          <p class="standfirst">{standfirst}</p>
+        </header>
+
+        <div class="art-info">
+          <div>
+            <dl>
+              <dt>Tulisan</dt><dd><a href={penulisUrl(a.author.id)}>{a.author.name}</a></dd>
+              <dt>Terbit</dt><dd>{a.tanggal}</dd>
+              <dt>Baca</dt><dd>{a.readingTime} menit</dd>
+              {a.series && <><dt>Seri</dt><dd><a href={seriUrl(a.series.id)}>{a.series.name}</a></dd></>}
+            </dl>
+            <ShareLinks title={a.title} />
+          </div>
+          <Tags tags={a.tags} />
+        </div>
+
+        <ArticleBody><Content /></ArticleBody>
+
+        {a.gallery.length > 0 && <>
+          <div class="gallery-label"><span class="label">Galeri</span><span class="meta">{a.credit}</span></div>
+          <div class="gallery">{a.gallery.map((f, i) => (
+            <figure><Figure src={f.src} ratio={`${f.width}/${f.height}`} /><figcaption class="meta">{f.caption ?? `${String(i + 1).padStart(2, '0')} / ${a.gallery.length}`}</figcaption></figure>
+          ))}</div>
+        </>}
+
+        <div class="art-credit">
+          <div>{a.credit && <><div class="label">Foto utama</div><p class="meta" style="font-size:14px">{a.credit}</p></>}</div>
+          <div><div class="label">Bagikan</div><ShareLinks title={a.title} style="margin-top:6px" /></div>
+        </div>
+
+        <aside class="art-panel" aria-label="Info lanjut dan tentang penulis">
+          <div>
+            {a.links.length > 0 && <>
+              <div class="label">Info lanjut</div>
+              <ul>{a.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>
+            </>}
+          </div>
+          <div>
+            <div class="label">Tentang penulis</div>
+            <p class="nama"><a href={penulisUrl(a.author.id)} style="border:0">{a.author.name}</a></p>
+            <p>{a.author.bio}</p>
+            <p>Ingin karyamu dimuat? Baca <a href="/kirim-karya">panduan kirim karya</a>.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  <!-- Lainnya dari tag yang sama -->
+  <div class="wrap">
+    <section class="art" aria-labelledby="h-terkait" style="padding:96px 0">
+      <div class="gallery-label" style="margin-top:0">
+        <h2 id="h-terkait" class="label" style="margin:0">Lainnya dari</h2>
+        <a class="meta" id="label-terkait" href={topikUrl(tag)}>{tag}</a>
+      </div>
+      <div class="stagger" id="terkait">{terkait.map((x) => <Card article={x} />)}</div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import '../../scripts/reading';
+</script>

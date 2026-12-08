@@ -1,0 +1,14 @@
+---
+import HalamanTeks from '../components/HalamanTeks.astro';
+import { NAMA } from '../config';
+---
+<HalamanTeks label="Karier" title={`Bekerja di ${NAMA}`} description="Lowongan dan program magang di redaksi.">
+  <p>Kami tim kecil yang bekerja dekat satu sama lain. Kami mencari orang yang penasaran, teliti, dan senang menulis tentang karya orang lain.</p>
+  <h2>Lowongan saat ini</h2>
+  <ul class="lowongan">
+    <li><b>Penulis Karya</b><span class="meta">Penuh waktu · Jakarta</span></li>
+    <li><b>Editor Media Sosial</b><span class="meta">Penuh waktu · Jakarta / jarak jauh</span></li>
+    <li><b>Magang Redaksi</b><span class="meta">6 bulan · dibuka setiap Januari dan Juli</span></li>
+  </ul>
+  <p>Kirim CV, tiga contoh tulisan, dan satu paragraf tentang karya yang paling ingin kamu liput ke <a href="mailto:karier@namamedia.id">karier@namamedia.id</a>.</p>
+</HalamanTeks>

@@ -1,0 +1,18 @@
+---
+/** Section dengan rail kiri. `wrapContent={false}` untuk isi yang langsung jadi anak .block. */
+import Rail from './Rail.astro';
+interface Props {
+  title: string;
+  desc?: string;
+  link?: { href: string; text: string };
+  id?: string;
+  headingId?: string;
+  style?: string;
+  wrapContent?: boolean;
+}
+const { title, desc, link, id, headingId, style, wrapContent = true } = Astro.props;
+---
+<section class="block" id={id} aria-labelledby={headingId} style={style}>
+  <Rail title={title} desc={desc} link={link} headingId={headingId} />
+  {wrapContent ? <div><slot /></div> : <slot />}
+</section>

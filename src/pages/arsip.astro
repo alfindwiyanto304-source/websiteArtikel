@@ -1,0 +1,6 @@
+---
+import Arsip from '../components/Arsip.astro';
+import { getArticles } from '../lib/content';
+const list = await getArticles();
+---
+<Arsip label="Arsip" title="Semua tulisan" intro="Semua yang pernah kami terbitkan, dari yang terbaru." list={list} />

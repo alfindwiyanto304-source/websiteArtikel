@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Block from '../components/Block.astro';
+import PageHead from '../components/PageHead.astro';
+import { NAMA } from '../config';
+
+const paket = [
+  ['Konten bersponsor', 'Artikel yang ditulis redaksi bersama brand, dengan standar yang sama seperti liputan biasa dan label Konten Bersponsor.', 'Satu artikel di beranda, newsletter, dan Instagram'],
+  ['Newsletter', 'Satu slot di Edisi Jumat, newsletter mingguan yang dibaca para pekerja kreatif setiap akhir pekan.', 'Gambar, dua kalimat, dan satu tautan'],
+  ['Seri & program', 'Mendukung seri tahunan seperti Talenta Baru atau Kilas Balik, dengan nama brand sebagai pendukung.', 'Kemitraan musiman, 2–3 bulan'],
+  ['Acara', 'Obrolan, lokakarya, atau pameran kecil yang dikurasi redaksi bersama brand.', 'Di studio kami atau lokasi mitra'],
+];
+---
+<Base page="beriklan" title={`Beriklan — ${NAMA}`} description="Pilihan kerja sama untuk brand: konten bersponsor, newsletter, seri, dan acara.">
+  <div id="isi">
+    <div class="wrap">
+      <PageHead label="Beriklan" title="Bicara kepada orang-orang yang membuat sesuatu." intro="Pembaca kami adalah desainer, ilustrator, fotografer, pembuat film, dan orang-orang yang mempekerjakan mereka. Kami bekerja dengan brand yang ingin hadir di tengah mereka dengan cara yang pantas." />
+      <Block title="Pilihan kerja sama" desc="Semua bisa digabung dan disesuaikan.">
+        <div class="paket">{paket.map(([j, d, f]) => <div><h3>{j}</h3><p>{d}</p><div class="meta">{f}</div></div>)}</div>
+      </Block>
+      <Block title="Yang kami jaga">
+        <div class="prose">
+          <p>Konten berbayar selalu diberi label di bagian atas dan tidak pernah disamarkan sebagai liputan redaksi. Redaksi berhak menolak kerja sama yang tidak sesuai dengan pembaca kami.</p>
+          <p>Kami tidak memasang iklan pop-up, video yang berputar sendiri, atau pelacak pihak ketiga yang mengganggu pembaca.</p>
+        </div>
+      </Block>
+      <Block title="Mulai bicara">
+        <div class="kartu-aksi satu">
+          <a href="mailto:mitra@namamedia.id"><h3>mitra@namamedia.id</h3><p>Ceritakan brand, tujuan, dan waktu yang kamu bayangkan. Kami akan membalas dengan media kit dan pilihan yang cocok dalam tiga hari kerja.</p><span>Kirim email</span></a>
+        </div>
+      </Block>
+    </div>
+  </div>
+</Base>

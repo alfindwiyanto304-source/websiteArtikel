@@ -1,0 +1,11 @@
+---
+import Arsip from '../../components/Arsip.astro';
+import { getArticles, getRubrik } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const [rubrik, artikel] = await Promise.all([getRubrik(), getArticles()]);
+  return rubrik.map((r) => ({ params: { rubrik: r.id }, props: { r, list: artikel.filter((a) => a.rubrik.id === r.id) } }));
+}
+const { r, list } = Astro.props;
+---
+<Arsip label="Rubrik" title={r.name} intro={r.description} list={list} current={{ type: 'rubrik', key: r.id }} />

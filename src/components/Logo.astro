@@ -1,0 +1,6 @@
+---
+import { NAMA } from '../config';
+interface Props { link?: boolean }
+const { link = true } = Astro.props;
+---
+{link ? <a class="logo" href="/">{NAMA}<em>.</em></a> : <span class="logo">{NAMA}<em>.</em></span>}

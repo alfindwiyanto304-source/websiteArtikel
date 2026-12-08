@@ -1,0 +1,11 @@
+---
+import Arsip from '../../components/Arsip.astro';
+import { getArticles, getSeries } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const [series, artikel] = await Promise.all([getSeries(), getArticles()]);
+  return series.map((s) => ({ params: { seri: s.id }, props: { s, list: artikel.filter((a) => a.series?.id === s.id) } }));
+}
+const { s, list } = Astro.props;
+---
+<Arsip label="Seri" title={s.name} intro={s.description} list={list} current={{ type: 'seri', key: s.id }} />

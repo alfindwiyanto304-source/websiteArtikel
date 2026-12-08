@@ -1,0 +1,16 @@
+---
+import Arsip from '../../components/Arsip.astro';
+import { getArticles } from '../../lib/content';
+import { slugify } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const artikel = await getArticles();
+  const topik = new Map(artikel.flatMap((a) => a.tags).map((t) => [slugify(t), t]));
+  return [...topik].map(([slug, name]) => ({
+    params: { tag: slug },
+    props: { slug, name, list: artikel.filter((a) => a.tags.some((t) => slugify(t) === slug)) },
+  }));
+}
+const { slug, name, list } = Astro.props;
+---
+<Arsip label="Topik" title={name} intro={`Tulisan dengan topik ${name}.`} list={list} current={{ type: 'topik', key: slug }} />

@@ -1,0 +1,35 @@
+---
+/** Isi halaman arsip, rubrik, topik, dan seri. */
+import Base from '../layouts/Base.astro';
+import Card from './Card.astro';
+import PageHead from './PageHead.astro';
+import Tags from './Tags.astro';
+import { NAMA } from '../config';
+import { getArticles, getRubrik, type Article } from '../lib/content';
+import { rubrikUrl } from '../lib/url';
+
+interface Props {
+  label: string;
+  title: string;
+  intro: string;
+  list: Article[];
+  current?: { type: 'semua' | 'rubrik' | 'topik' | 'seri'; key?: string };
+}
+const { label, title, intro, list, current = { type: 'semua' } } = Astro.props;
+const [rubrik, semua] = await Promise.all([getRubrik(), getArticles()]);
+const tags = [...new Set(semua.flatMap((a) => a.tags))].sort();
+---
+<Base page="arsip" title={`${title} — ${NAMA}`} description={intro}>
+  <div id="isi">
+    <div class="wrap">
+      <PageHead label={label} title={title} intro={intro} />
+      <nav class="filter" aria-label="Saring arsip">
+        <a href="/arsip" aria-current={current.type === 'semua' ? 'page' : undefined}>Semua</a>
+        {rubrik.map((r) => <a href={rubrikUrl(r.id)} aria-current={current.type === 'rubrik' && current.key === r.id ? 'page' : undefined}>{r.name}</a>)}
+      </nav>
+      <Tags tags={tags} class="filter-tags" current={current.type === 'topik' ? current.key : undefined} />
+      <p class="meta" style="margin:0 0 32px">{list.length} tulisan</p>
+      {list.length ? <div class="stagger">{list.map((a) => <Card article={a} />)}</div> : <p>Belum ada tulisan di sini.</p>}
+    </div>
+  </div>
+</Base>

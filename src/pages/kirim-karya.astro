@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Block from '../components/Block.astro';
+import PageHead from '../components/PageHead.astro';
+import { NAMA } from '../config';
+import { getDisiplin } from '../lib/content';
+import { seriUrl } from '../lib/url';
+const disiplin = await getDisiplin();
+---
+<Base page="kirim" title={`Kirim karya — ${NAMA}`} description="Panduan dan formulir untuk mengirim karya ke redaksi. Kami membaca setiap kiriman.">
+  <div id="isi">
+    <div class="wrap">
+      <PageHead label="Kirim karya" title="Tunjukkan apa yang sedang kamu kerjakan." intro="Kami membaca setiap kiriman. Tidak semuanya bisa dimuat, tapi semuanya dilihat. Baca panduan singkat ini sebelum mengirim." />
+
+      <Block title="Yang kami cari">
+        <div class="prose">
+          <p>Proyek yang selesai atau hampir selesai, dari disiplin apa pun: ilustrasi, desain grafis, fotografi, animasi, film, arsitektur, fesyen, produk, seni, dan digital. Kami paling tertarik pada karya yang punya cerita, entah tentang proses, tempat, atau orang di baliknya.</p>
+          <p>Kami jarang meliput karya mahasiswa satu per satu. Untuk itu, ikuti seri <a class="garis" href={seriUrl('talenta-baru')}>Talenta Baru</a> yang dibuka setiap pertengahan tahun.</p>
+        </div>
+      </Block>
+
+      <Block title="Cara mengirim">
+        <ol class="langkah">
+          <li><h3>Siapkan 5–10 gambar</h3><p>Format JPG, sisi terpanjang minimal 2000px. Sertakan kredit foto bila bukan milikmu.</p></li>
+          <li><h3>Tulis cerita singkat</h3><p>Maksimal 300 kata: apa proyeknya, untuk siapa, dan apa yang membuatnya menarik.</p></li>
+          <li><h3>Isi formulir di bawah</h3><p>Sertakan tautan ke folder gambar (Google Drive, Dropbox, atau sejenisnya). Jangan kirim lampiran besar lewat email.</p></li>
+          <li><h3>Tunggu kabar dari kami</h3><p>Kami membalas dalam dua minggu bila karyamu akan dimuat. Bila tidak ada kabar, karyamu tetap kami simpan untuk liputan berikutnya.</p></li>
+        </ol>
+      </Block>
+
+      <Block title="Formulir" desc="Semua kolom wajib diisi.">
+        <form class="formulir" id="form-karya" novalidate>
+          <div class="dua">
+            <div class="field"><label for="f-nama">Nama</label><input id="f-nama" name="nama" required autocomplete="name"></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+          </div>
+          <div class="dua">
+            <div class="field"><label for="f-kota">Kota</label><input id="f-kota" name="kota" required></div>
+            <div class="field"><label for="f-disiplin">Disiplin</label><select id="f-disiplin" name="disiplin" required><option value="">Pilih satu</option>{disiplin.map((d) => <option>{d.name}</option>)}</select></div>
+          </div>
+          <div class="field"><label for="f-judul">Judul proyek</label><input id="f-judul" name="judul" required></div>
+          <div class="field"><label for="f-link">Tautan folder gambar</label><input id="f-link" name="link" type="url" placeholder="https://" required></div>
+          <div class="field"><label for="f-cerita">Cerita singkat</label><textarea id="f-cerita" name="cerita" rows="6" required></textarea></div>
+          <label class="cek"><input type="checkbox" name="setuju" required> Saya pemilik karya ini atau sudah mendapat izin untuk mengirimkannya.</label>
+          <div><button class="btn" type="submit">Kirim karya</button></div>
+          <p class="form-msg" role="status"></p>
+        </form>
+      </Block>
+
+      <Block title="Pertanyaan umum">
+        <div class="faq">
+          <details><summary>Apakah ada biaya untuk dimuat?</summary><p>Tidak. Liputan redaksi tidak pernah dibayar. Konten berbayar selalu diberi label Konten Bersponsor.</p></details>
+          <details><summary>Bolehkah karya yang sudah dimuat di media lain?</summary><p>Boleh, asalkan kamu memberi tahu kami di mana dan kapan karya itu pernah terbit.</p></details>
+          <details><summary>Bisakah saya mengubah tulisan setelah terbit?</summary><p>Kami memperbaiki kesalahan fakta atau kredit. Untuk perubahan lain, hubungi editor yang menulis artikelnya.</p></details>
+          <details><summary>Saya agensi. Bisa mengirim karya klien?</summary><p>Bisa, selama kreator utamanya kami kenali dan bisa kami hubungi langsung.</p></details>
+        </div>
+      </Block>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/kirim-karya';
+</script>

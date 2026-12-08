@@ -1,0 +1,10 @@
+---
+/** Kepala halaman standar: label kecil, judul serif besar, pengantar. */
+interface Props { label: string; title: string; intro?: string; big?: boolean }
+const { label, title, intro, big = false } = Astro.props;
+---
+<header class:list={['page-head', { besar: big }]}>
+  <div class="label">{label}</div>
+  <h1>{title}</h1>
+  {intro && <p class="intro">{intro}</p>}
+</header>

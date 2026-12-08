@@ -1,0 +1,26 @@
+[
+  {
+    "id": "karya",
+    "order": 1,
+    "name": "Karya",
+    "description": "Proyek dan kreator: ilustrasi, desain grafis, fotografi, film, arsitektur."
+  },
+  {
+    "id": "sudut",
+    "order": 2,
+    "name": "Sudut Pandang",
+    "description": "Esai, opini, dan wawancara panjang tentang arah industri kreatif."
+  },
+  {
+    "id": "bekal",
+    "order": 3,
+    "name": "Bekal",
+    "description": "Tanya-jawab karier dan sumber daya untuk pekerja kreatif."
+  },
+  {
+    "id": "skena",
+    "order": 4,
+    "name": "Skena",
+    "description": "Acara, komunitas, ruang, dan budaya di sekitar dunia kreatif."
+  }
+]

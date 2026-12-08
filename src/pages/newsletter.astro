@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { NAMA } from '../config';
+
+const nl = [
+  { name: 'Edisi Jumat', when: 'Setiap Jumat pagi', desc: 'Lima karya terbaik pekan ini, satu esai pilihan, dan satu hal kecil yang membuat kami tersenyum.', on: true },
+  { name: 'Lowongan Kreatif', when: 'Dua minggu sekali', desc: 'Lowongan kerja, magang, residensi, dan panggilan terbuka dari studio, agensi, dan lembaga seni.', on: false },
+  { name: 'Undangan Acara', when: 'Sesekali', desc: 'Undangan pertama untuk Obrolan Studio, lokakarya, dan pameran yang kami selenggarakan.', on: false },
+];
+---
+<Base page="newsletter" title={`Newsletter — ${NAMA}`} description="Tiga newsletter gratis: Edisi Jumat, Lowongan Kreatif, dan Undangan Acara.">
+  <div id="isi">
+    <div class="wrap">
+      <PageHead label="Newsletter" title="Arsip kreatif, langsung ke inbox." intro="Tiga newsletter gratis. Pilih yang kamu mau, berhenti kapan saja." />
+      <form class="nl-form nl-halaman" novalidate>
+        <div class="nl-pilih">{nl.map((n) => (
+          <label class="nl-kartu"><input type="checkbox" checked={n.on}>
+            <span><b>{n.name}</b><span class="meta">{n.when}</span><span class="d">{n.desc}</span></span></label>
+        ))}</div>
+        <div class="nl-field">
+          <label class="sr-only" for="nl-email">Alamat email</label>
+          <input id="nl-email" name="email" type="email" placeholder="Alamat email" required>
+          <button type="submit">Langganan</button>
+        </div>
+        <p class="nl-msg" role="status"></p>
+        <p class="meta">Kami tidak pernah membagikan alamat email kepada pihak lain. Baca <a class="garis" href="/privasi">kebijakan privasi</a>.</p>
+      </form>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/newsletter';
+</script>

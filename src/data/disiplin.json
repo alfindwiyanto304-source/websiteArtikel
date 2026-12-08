@@ -1,0 +1,72 @@
+[
+  {
+    "id": "ilustrasi",
+    "order": 1,
+    "name": "Ilustrasi"
+  },
+  {
+    "id": "desain-grafis",
+    "order": 2,
+    "name": "Desain Grafis"
+  },
+  {
+    "id": "fotografi",
+    "order": 3,
+    "name": "Fotografi"
+  },
+  {
+    "id": "animasi",
+    "order": 4,
+    "name": "Animasi"
+  },
+  {
+    "id": "film",
+    "order": 5,
+    "name": "Film"
+  },
+  {
+    "id": "arsitektur",
+    "order": 6,
+    "name": "Arsitektur"
+  },
+  {
+    "id": "seni",
+    "order": 7,
+    "name": "Seni"
+  },
+  {
+    "id": "fesyen",
+    "order": 8,
+    "name": "Fesyen"
+  },
+  {
+    "id": "produk",
+    "order": 9,
+    "name": "Produk"
+  },
+  {
+    "id": "digital",
+    "order": 10,
+    "name": "Digital"
+  },
+  {
+    "id": "periklanan",
+    "order": 11,
+    "name": "Periklanan"
+  },
+  {
+    "id": "publikasi",
+    "order": 12,
+    "name": "Publikasi"
+  },
+  {
+    "id": "musik",
+    "order": 13,
+    "name": "Musik"
+  },
+  {
+    "id": "acara",
+    "order": 14,
+    "name": "Acara"
+  }
+]

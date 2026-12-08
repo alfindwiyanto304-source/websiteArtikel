@@ -1,0 +1,6 @@
+---
+import { slugify, topikUrl } from '../lib/url';
+interface Props { tags: string[]; current?: string; class?: string }
+const { tags, current, class: extra } = Astro.props;
+---
+<div class:list={['tags', extra]}>{tags.map((t) => <a href={topikUrl(t)} aria-current={current === slugify(t) ? 'page' : undefined}>{t}</a>)}</div>

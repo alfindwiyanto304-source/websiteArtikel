@@ -1,0 +1,13 @@
+---
+/** Halaman teks: karier, privasi, ketentuan, aksesibilitas. */
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import { NAMA } from '../config';
+interface Props { label: string; title: string; description: string }
+const { label, title, description } = Astro.props;
+---
+<Base page="halaman" title={`${title} — ${NAMA}`} description={description}>
+  <div id="isi">
+    <div class="wrap"><PageHead label={label} title={title} /><div class="prose teks-panjang"><slot /></div></div>
+  </div>
+</Base>

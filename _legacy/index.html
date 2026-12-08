@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nama Media — Arsip Kreatif Indonesia</title>
+  <meta name="description" content="Media kreatif Indonesia: karya, sudut pandang, bekal, dan skena.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="beranda">
+  <div id="shell-top"></div>
+
+  <main id="konten">
+    <div class="wrap">
+
+      <!-- Sorotan -->
+      <section class="lead" aria-label="Sorotan">
+        <div class="rail">
+          <span class="label">Sorotan</span>
+          <span class="meta" id="hari"></span>
+          <span class="tanggal" id="tanggal"></span>
+        </div>
+        <div class="lead-card" id="sorotan"></div>
+      </section>
+
+      <!-- Kabar singkat -->
+      <section class="block" aria-labelledby="h-kabar">
+        <div class="rail">
+          <h2 id="h-kabar">Kabar singkat</h2>
+          <p>Hal-hal yang sedang terjadi di luar sana, dikurasi setiap hari.</p>
+        </div>
+        <ul class="kabar" id="kabar"></ul>
+      </section>
+
+      <!-- Terbaru -->
+      <section class="block" aria-labelledby="h-terbaru">
+        <div class="rail">
+          <h2 id="h-terbaru">Terbaru</h2>
+          <p>Tulisan terbaru dari semua rubrik.</p>
+          <a class="lihat" href="arsip.html">Lihat semua</a>
+        </div>
+        <div class="stagger" id="terbaru"></div>
+      </section>
+    </div>
+
+    <!-- Promo: kirim karya -->
+    <div class="wrap" style="padding-bottom:88px">
+      <aside class="promo" aria-labelledby="h-promo">
+        <div class="img"><img src="https://picsum.photos/seed/kirim-karya/1200/900" alt="" loading="lazy"></div>
+        <div class="promo-text">
+          <span class="label">Panggilan terbuka</span>
+          <h2 id="h-promo">Punya karya yang perlu dilihat lebih banyak orang?</h2>
+          <p>Kirim ilustrasi, desain, foto, film, atau proyekmu. Redaksi membaca setiap kiriman.</p>
+          <a class="btn" href="kirim-karya.html">Kirim karya</a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="wrap">
+      <section class="block" id="karya" aria-labelledby="h-karya" style="border-top:1px solid var(--garis)">
+        <div class="rail">
+          <h2 id="h-karya">Karya</h2>
+          <p>Proyek dan kreator: ilustrasi, desain grafis, fotografi, film, arsitektur.</p>
+          <a class="lihat" href="arsip.html?rubrik=karya">Semua Karya</a>
+        </div>
+        <div id="karya-isi"></div>
+      </section>
+
+      <section class="block" id="sudut" aria-labelledby="h-sudut">
+        <div class="rail">
+          <h2 id="h-sudut">Sudut Pandang</h2>
+          <p>Esai, opini, dan wawancara panjang tentang arah industri kreatif.</p>
+          <a class="lihat" href="arsip.html?rubrik=sudut">Semua Sudut Pandang</a>
+        </div>
+        <div id="sudut-isi"></div>
+      </section>
+
+      <section class="block" id="bekal" aria-labelledby="h-bekal">
+        <div class="rail">
+          <h2 id="h-bekal">Bekal</h2>
+          <p>Pertanyaan karier, dijawab oleh orang-orang yang sudah melewatinya.</p>
+          <a class="lihat" href="arsip.html?rubrik=bekal">Semua Bekal</a>
+        </div>
+        <div id="bekal-isi"></div>
+      </section>
+
+      <section class="block" id="skena" aria-labelledby="h-skena">
+        <div class="rail">
+          <h2 id="h-skena">Skena</h2>
+          <p>Acara, komunitas, ruang, dan budaya di sekitar dunia kreatif.</p>
+          <a class="lihat" href="arsip.html?rubrik=skena">Semua Skena</a>
+        </div>
+        <div id="skena-isi"></div>
+      </section>
+
+      <section class="block" aria-labelledby="h-wajib">
+        <div class="rail">
+          <h2 id="h-wajib">Wajib baca</h2>
+          <p>Tulisan panjang pilihan redaksi.</p>
+        </div>
+        <ol class="wajib" id="wajib"></ol>
+      </section>
+    </div>
+
+    <!-- Newsletter -->
+    <section class="newsletter" aria-labelledby="h-nl">
+      <div class="wrap">
+        <div class="block">
+          <div class="rail">
+            <h2 id="h-nl">Newsletter</h2>
+            <p>Gratis. Berhenti kapan saja.</p>
+          </div>
+          <form class="nl-form" id="nl-form" novalidate>
+            <p class="intro">Lima karya terbaik pekan ini, satu esai, dan info lowongan, setiap Jumat pagi.</p>
+            <div class="nl-field">
+              <label class="sr-only" for="email">Alamat email</label>
+              <input id="email" name="email" type="email" placeholder="Alamat email" required>
+              <button type="submit">Langganan</button>
+            </div>
+            <div class="nl-opts">
+              <label><input type="checkbox" checked> Edisi Jumat <small>mingguan</small></label>
+              <label><input type="checkbox"> Lowongan kreatif <small>dua mingguan</small></label>
+              <label><input type="checkbox"> Undangan acara <small>sesekali</small></label>
+            </div>
+            <p class="nl-msg" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="shell-bottom"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

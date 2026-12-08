@@ -1,0 +1,30 @@
+---
+/**
+ * Menata hasil Markdown seperti desain artikel:
+ * teks dikelompokkan dalam .art-text (680px), sedangkan gambar yang berdiri sendiri
+ * dalam satu paragraf menjadi figure.art-fig (960px). Judul gambar menjadi keterangan.
+ */
+const html: string = await Astro.slots.render('default');
+
+const attr = (tag: string, name: string) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+
+function figure(img: string) {
+  const caption = attr(img, 'title');
+  const size = attr(img, 'src')?.match(/picsum\.photos\/seed\/[^/]+\/(\d+)\/(\d+)/);
+  const w = attr(img, 'width') ?? size?.[1];
+  const h = attr(img, 'height') ?? size?.[2];
+  const bare = img.replace(/\stitle="[^"]*"/, '');
+  // gambar lokal sudah diberi loading="lazy" oleh Astro
+  const clean = attr(bare, 'loading') ? bare : bare.replace(/\s?\/?>$/, ' loading="lazy">');
+  const style = w && h ? ` style="aspect-ratio:${w}/${h}"` : '';
+  const cap = caption ? `<figcaption class="meta">${caption}</figcaption>` : '';
+  return `<figure class="art-fig"><div class="img"${style}>${clean}</div>${cap}</figure>`;
+}
+
+// split() dengan grup tangkap: indeks ganjil = gambar, genap = teks
+const out = html
+  .split(/<p>\s*(<img\b[^>]*>)\s*<\/p>/)
+  .map((part, i) => (i % 2 ? figure(part) : part.trim() && `<div class="art-text">${part.trim()}</div>`))
+  .join('\n');
+---
+<Fragment set:html={out} />

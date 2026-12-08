@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { NAMA } from '../config';
+---
+<Base page="404" title={`Halaman tidak ditemukan — ${NAMA}`} description="Halaman yang kamu cari tidak ada." noindex>
+  <div id="isi">
+    <div class="wrap">
+      <PageHead label="404" title="Halaman tidak ditemukan." intro="Tautannya mungkin sudah berubah, atau halamannya tidak pernah ada. Coba cari di arsip." />
+      <p style="padding-bottom:96px"><a class="btn" href="/arsip">Lihat arsip</a></p>
+    </div>
+  </div>
+</Base>

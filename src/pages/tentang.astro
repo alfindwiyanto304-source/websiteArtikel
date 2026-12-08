@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Block from '../components/Block.astro';
+import Figure from '../components/Figure.astro';
+import PageHead from '../components/PageHead.astro';
+import { NAMA } from '../config';
+import { getAuthors } from '../lib/content';
+import { penulisUrl } from '../lib/url';
+const tim = await getAuthors();
+---
+<Base page="tentang" title={`Tentang kami — ${NAMA}`} description="Kami mencatat karya kreatif Indonesia, satu cerita setiap hari. Kenali redaksi dan prinsip kami.">
+  <div id="isi">
+    <div class="wrap">
+      <PageHead big label="Tentang kami" title="Kami mencatat karya kreatif Indonesia, satu cerita setiap hari." />
+      <figure class="page-hero"><Figure src="https://picsum.photos/seed/tentang-studio/1800/770" ratio="21/9" lazy={false} />
+        <figcaption class="meta">Ruang redaksi kami di Jakarta Selatan. Foto: Raka Mahendra</figcaption></figure>
+
+      <Block title="Cerita kami">
+        <div class="prose">
+          <p>{NAMA} dimulai pada 2026 dari satu pertanyaan sederhana: ke mana orang harus pergi untuk melihat karya kreatif terbaik dari Indonesia? Jawabannya tersebar di ratusan akun Instagram, portofolio, dan obrolan grup yang hilang dalam seminggu.</p>
+          <p>Kami ingin membuat tempat yang lebih awet. Sebuah arsip yang hidup, tempat karya ilustrator, desainer, fotografer, pembuat film, arsitek, dan seniman dicatat dengan serius, ditulis dengan baik, dan bisa ditemukan lagi bertahun-tahun kemudian.</p>
+          <p>Setiap hari kami menerbitkan cerita tentang karya, orang di baliknya, dan cara mereka bekerja. Kami juga menulis tentang uang, karier, dan kota, karena kerja kreatif tidak terjadi di ruang hampa.</p>
+        </div>
+      </Block>
+
+      <Block title="Yang kami pegang">
+        <ol class="prinsip">
+          <li><h3>Karya dulu</h3><p>Kami memilih cerita karena karyanya layak dilihat, bukan karena siapa pembuatnya atau seberapa besar pengikutnya.</p></li>
+          <li><h3>Ditulis, bukan disalin</h3><p>Setiap tulisan lahir dari percakapan dengan kreatornya. Kami tidak menerbitkan ulang siaran pers.</p></li>
+          <li><h3>Dari mana saja</h3><p>Skena kreatif tidak hanya ada di Jakarta. Separuh liputan kami datang dari kota lain.</p></li>
+          <li><h3>Jelas soal uang</h3><p>Konten yang dibayar mitra selalu kami beri label Konten Bersponsor, di bagian atas, tanpa kecuali.</p></li>
+        </ol>
+      </Block>
+
+      <Block title="Tim redaksi" desc="Enam orang yang menulis, menyunting, memotret, dan merancang setiap halaman." id="tim">
+        <div class="tim">{tim.map((t) => (
+          <a class="orang" href={penulisUrl(t.id)}>
+            <Figure src={t.photo.src} ratio="4/5" />
+            <h3>{t.name}</h3><div class="meta">{t.role}</div>
+          </a>
+        ))}</div>
+      </Block>
+
+      <Block title="Bekerja bersama kami">
+        <div class="kartu-aksi">
+          <a href="/kirim-karya"><h3>Kirim karya</h3><p>Punya proyek yang ingin diliput? Baca panduannya.</p><span>Baca panduan</span></a>
+          <a href="/beriklan"><h3>Beriklan</h3><p>Kerja sama konten, newsletter, dan acara untuk brand.</p><span>Lihat pilihan</span></a>
+          <a href="/karier"><h3>Karier</h3><p>Lowongan dan program magang di redaksi.</p><span>Lihat lowongan</span></a>
+        </div>
+      </Block>
+    </div>
+  </div>
+</Base>

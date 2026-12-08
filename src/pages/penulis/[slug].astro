@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Block from '../../components/Block.astro';
+import Card from '../../components/Card.astro';
+import Figure from '../../components/Figure.astro';
+import { NAMA } from '../../config';
+import { getArticles, getAuthors } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const [authors, artikel] = await Promise.all([getAuthors(), getArticles()]);
+  return authors.map((p) => ({ params: { slug: p.id }, props: { p, tulisan: artikel.filter((a) => a.author.id === p.id) } }));
+}
+const { p, tulisan } = Astro.props;
+---
+<Base page="penulis" title={`${p.name} — ${NAMA}`} description={p.bio} image={p.photo.src}>
+  <div id="isi">
+    <div class="wrap">
+      <header class="profil">
+        <Figure src={p.photo.src} ratio="4/5" alt={`Potret ${p.name}`} lazy={false} />
+        <div>
+          <div class="label">{p.role}</div>
+          <h1>{p.name}</h1>
+          <p class="intro">{p.bio}</p>
+          <p class="meta" style="font-size:14px"><a class="garis" href={`mailto:${p.email}`}>{p.email}</a></p>
+        </div>
+      </header>
+      <Block title="Tulisan" desc={`${tulisan.length} tulisan oleh ${p.name.split(' ')[0]}.`}>
+        <div class="stagger">{tulisan.map((a) => <Card article={a} />)}</div>
+      </Block>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Block from '../components/Block.astro';
+import Figure from '../components/Figure.astro';
+import PageHead from '../components/PageHead.astro';
+import { NAMA } from '../config';
+import { getKontak, getStudio } from '../lib/content';
+const [kontak, studio] = await Promise.all([getKontak(), getStudio()]);
+---
+<Base page="kontak" title={`Kontak — ${NAMA}`} description="Hubungi redaksi untuk kirim karya, esai, iklan dan kemitraan, acara, atau karier.">
+  <div id="isi">
+    <div class="wrap">
+      <PageHead label="Kontak" title="Halo." intro="Punya pertanyaan, usulan liputan, atau ide kerja sama? Kirim email ke orang yang tepat di bawah ini, atau telepon studio untuk hal yang mendesak." />
+      <p class="prose" style="margin:-24px 0 0">Untuk mengirim karya agar dimuat di situs, baca dulu <a class="garis" href="/kirim-karya">panduan kirim karya</a>.</p>
+
+      <Block title="Siapa yang dihubungi">
+        <ul class="kontak">{kontak.map((k) => (
+          <li><span class="perlu">{k.need}</span><span class="siapa">{k.who}</span><a href={`mailto:${k.email}`}>{k.email}</a></li>
+        ))}</ul>
+      </Block>
+
+      <Block title="Studio">
+        <div class="studio">
+          <Figure src="https://picsum.photos/seed/kontak-studio/1200/900" ratio="4/3" />
+          <dl>
+            <dt>Alamat</dt><dd style="white-space:pre-line">{studio.address}</dd>
+            <dt>Telepon</dt><dd><a href={`tel:${studio.phone.replace(/\s/g, '')}`}>{studio.phone}</a></dd>
+            <dt>Jam kerja</dt><dd>{studio.hours}</dd>
+            <dt>Media sosial</dt><dd>{studio.social.map((s, i) => <>{i > 0 && ', '}<a href={s.url}>{s.name}</a></>)}</dd>
+          </dl>
+        </div>
+      </Block>
+    </div>
+  </div>
+</Base>
