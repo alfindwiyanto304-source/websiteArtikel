@@ -1,0 +1,21 @@
+# hasil build & cache
+dist/
+.astro/
+
+# dependensi
+node_modules/
+
+# log
+*.log
+npm-debug.log*
+
+# environment & rahasia
+.env
+.env.*
+
+# Vercel
+.vercel/
+
+# sistem operasi
+.DS_Store
+Thumbs.db
