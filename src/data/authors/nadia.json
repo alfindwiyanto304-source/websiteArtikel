@@ -1,0 +1,12 @@
+{
+  "order": 5,
+  "name": "Nadia Rahma",
+  "role": "Penulis",
+  "email": "nadia@namamedia.id",
+  "bio": "Nadia menulis tentang ilustrasi, buku, dan komunitas. Ia yang paling sering pulang dari pasar zine dengan tas penuh.",
+  "photo": {
+    "src": "https://picsum.photos/seed/tim-nadia/600/750",
+    "width": 600,
+    "height": 750
+  }
+}

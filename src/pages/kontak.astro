@@ -7,7 +7,7 @@ import { NAMA } from '../config';
 import { getKontak, getStudio } from '../lib/content';
 const [kontak, studio] = await Promise.all([getKontak(), getStudio()]);
 ---
-<Base page="kontak" title={`Kontak — ${NAMA}`} description="Hubungi redaksi untuk kirim karya, esai, iklan dan kemitraan, acara, atau karier.">
+<Base page="kontak" title={`Kontak — ${NAMA}`} crumbs={[{ name: 'Kontak', path: '/kontak' }]} description="Hubungi redaksi untuk kirim karya, esai, iklan dan kemitraan, acara, atau karier.">
   <div id="isi">
     <div class="wrap">
       <PageHead label="Kontak" title="Halo." intro="Punya pertanyaan, usulan liputan, atau ide kerja sama? Kirim email ke orang yang tepat di bawah ini, atau telepon studio untuk hal yang mendesak." />

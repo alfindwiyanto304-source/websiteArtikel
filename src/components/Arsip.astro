@@ -18,8 +18,10 @@ interface Props {
 const { label, title, intro, list, current = { type: 'semua' } } = Astro.props;
 const [rubrik, semua] = await Promise.all([getRubrik(), getArticles()]);
 const tags = [...new Set(semua.flatMap((a) => a.tags))].sort();
+const sendiri = Astro.url.pathname.replace(/(?<=.)\/$/, '');
+const crumbs = [{ name: 'Arsip', path: '/arsip' }, ...(current.type === 'semua' ? [] : [{ name: title, path: sendiri }])];
 ---
-<Base page="arsip" title={`${title} — ${NAMA}`} description={intro}>
+<Base page="arsip" title={`${title} — ${NAMA}`} description={intro} crumbs={crumbs}>
   <div id="isi">
     <div class="wrap">
       <PageHead label={label} title={title} intro={intro} />

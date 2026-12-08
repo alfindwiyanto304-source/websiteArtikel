@@ -11,7 +11,7 @@ const paket = [
   ['Acara', 'Obrolan, lokakarya, atau pameran kecil yang dikurasi redaksi bersama brand.', 'Di studio kami atau lokasi mitra'],
 ];
 ---
-<Base page="beriklan" title={`Beriklan — ${NAMA}`} description="Pilihan kerja sama untuk brand: konten bersponsor, newsletter, seri, dan acara.">
+<Base page="beriklan" title={`Beriklan — ${NAMA}`} crumbs={[{ name: 'Beriklan', path: '/beriklan' }]} description="Pilihan kerja sama untuk brand: konten bersponsor, newsletter, seri, dan acara.">
   <div id="isi">
     <div class="wrap">
       <PageHead label="Beriklan" title="Bicara kepada orang-orang yang membuat sesuatu." intro="Pembaca kami adalah desainer, ilustrator, fotografer, pembuat film, dan orang-orang yang mempekerjakan mereka. Kami bekerja dengan brand yang ingin hadir di tengah mereka dengan cara yang pantas." />

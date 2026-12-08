@@ -1,0 +1,12 @@
+{
+  "order": 3,
+  "name": "Laras Wulandari",
+  "role": "Editor Sudut Pandang",
+  "email": "laras@namamedia.id",
+  "bio": "Laras menyunting esai dan wawancara panjang. Ia tertarik pada hubungan antara kerja kreatif, uang, dan kota.",
+  "photo": {
+    "src": "https://picsum.photos/seed/tim-laras/600/750",
+    "width": 600,
+    "height": 750
+  }
+}

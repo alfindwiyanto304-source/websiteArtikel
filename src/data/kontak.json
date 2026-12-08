@@ -1,44 +1,34 @@
-[
-  {
-    "id": "kontak-1",
-    "order": 1,
-    "need": "Kirim karya & usulan liputan",
-    "who": "Bima Prasetya",
-    "email": "karya@namamedia.id"
-  },
-  {
-    "id": "kontak-2",
-    "order": 2,
-    "need": "Esai, opini & penulis tamu",
-    "who": "Laras Wulandari",
-    "email": "laras@namamedia.id"
-  },
-  {
-    "id": "kontak-3",
-    "order": 3,
-    "need": "Iklan & kemitraan",
-    "who": "Tim Kemitraan",
-    "email": "mitra@namamedia.id"
-  },
-  {
-    "id": "kontak-4",
-    "order": 4,
-    "need": "Acara & undangan pers",
-    "who": "Nadia Rahma",
-    "email": "acara@namamedia.id"
-  },
-  {
-    "id": "kontak-5",
-    "order": 5,
-    "need": "Karier & magang",
-    "who": "Sekar Ayuningtyas",
-    "email": "karier@namamedia.id"
-  },
-  {
-    "id": "kontak-6",
-    "order": 6,
-    "need": "Hal lain",
-    "who": "Redaksi",
-    "email": "halo@namamedia.id"
-  }
-]
+{
+  "items": [
+    {
+      "need": "Kirim karya & usulan liputan",
+      "who": "Bima Prasetya",
+      "email": "karya@namamedia.id"
+    },
+    {
+      "need": "Esai, opini & penulis tamu",
+      "who": "Laras Wulandari",
+      "email": "laras@namamedia.id"
+    },
+    {
+      "need": "Iklan & kemitraan",
+      "who": "Tim Kemitraan",
+      "email": "mitra@namamedia.id"
+    },
+    {
+      "need": "Acara & undangan pers",
+      "who": "Nadia Rahma",
+      "email": "acara@namamedia.id"
+    },
+    {
+      "need": "Karier & magang",
+      "who": "Sekar Ayuningtyas",
+      "email": "karier@namamedia.id"
+    },
+    {
+      "need": "Hal lain",
+      "who": "Redaksi",
+      "email": "halo@namamedia.id"
+    }
+  ]
+}

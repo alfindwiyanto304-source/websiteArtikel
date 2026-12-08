@@ -7,18 +7,25 @@ export interface Picture {
   src: string;
   width: number;
   height: number;
+  alt?: string | undefined;
   caption?: string | undefined;
 }
 
-/** Gambar lokal diperkecil & diubah ke WebP; gambar luar dipakai apa adanya. */
+/** Gambar unggahan diperkecil & diubah ke WebP; gambar luar dipakai apa adanya. */
 async function resolvePicture(p: RawPicture): Promise<Picture> {
-  if (typeof p.src === 'string') return p as Picture;
-  const out = await getImage({ src: p.src, width: Math.min(p.src.width, 1800), format: 'webp' });
-  return { src: out.src, width: p.src.width, height: p.src.height, caption: p.caption };
+  const { upload, alt, caption } = p;
+  if (!upload) return { src: p.src ?? '', width: p.width ?? 0, height: p.height ?? 0, alt, caption };
+  const out = await getImage({ src: upload, width: Math.min(upload.width, 1800), format: 'webp' });
+  return { src: out.src, width: upload.width, height: upload.height, alt, caption };
 }
 
-const byOrder = <D extends { order: number }>(list: { data: D }[]): D[] =>
-  list.map((e) => e.data).sort((a, b) => a.order - b.order);
+async function keJpg(file: ImageMetadata | undefined) {
+  if (!file) return undefined;
+  return (await getImage({ src: file, width: Math.min(file.width, 1200), format: 'jpg' })).src;
+}
+
+const byOrder = <D extends { order: number }>(list: { id: string; data: D }[]): (D & { id: string })[] =>
+  list.map((e) => ({ ...e.data, id: e.id })).sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
 
 export const getRubrik = async () => byOrder(await getCollection('rubrik'));
 export const getSeries = async () => byOrder(await getCollection('series'));
@@ -34,7 +41,7 @@ export async function getStudio() {
 
 export async function getAuthors() {
   const list = byOrder(await getCollection('authors'));
-  return Promise.all(list.map(async (a) => ({ ...a, photo: await resolvePicture(a.photo) })));
+  return Promise.all(list.map(async (a) => ({ ...a, photo: await resolvePicture(a.photo ?? {}) })));
 }
 
 const tanggal = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
@@ -51,18 +58,20 @@ export async function getArticles() {
   const list = await Promise.all(
     entries.map(async (entry) => {
       const d = entry.data;
-      const file = entry.filePath?.split('/').pop();
-      if (file !== `${d.slug}.md`) throw new Error(`Nama file "${file}" harus sama dengan slug: ${d.slug}.md`);
+      const file = `${entry.id}.md`;
       const author = authors.find((a) => a.id === d.author);
-      if (!author) throw new Error(`${file}: penulis "${d.author}" tidak ada di src/data/authors.json`);
+      if (!author) throw new Error(`${file}: penulis "${d.author}" tidak ada di src/data/authors/`);
       const seri = d.series ? series.find((s) => s.id === d.series) : undefined;
-      if (d.series && !seri) throw new Error(`${file}: seri "${d.series}" tidak ada di src/data/series.json`);
+      if (d.series && !seri) throw new Error(`${file}: seri "${d.series}" tidak ada di src/data/series/`);
       const kategori = rubrik.find((r) => r.id === d.rubrik);
       if (!kategori) throw new Error(`${file}: rubrik "${d.rubrik}" tidak ada di src/data/rubrik.json`);
 
       return {
         ...d,
+        slug: entry.id,
         entry,
+        /* gambar Open Graph dari file (khusus atau foto utama), diubah ke JPG agar terbaca semua platform */
+        ogImage: await keJpg(d.seo?.ogImage ?? d.cover.upload),
         author,
         series: seri,
         rubrik: kategori,

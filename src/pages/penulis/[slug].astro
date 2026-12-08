@@ -5,6 +5,8 @@ import Card from '../../components/Card.astro';
 import Figure from '../../components/Figure.astro';
 import { NAMA } from '../../config';
 import { getArticles, getAuthors } from '../../lib/content';
+import { person } from '../../lib/jsonld';
+import { penulisUrl } from '../../lib/url';
 
 export async function getStaticPaths() {
   const [authors, artikel] = await Promise.all([getAuthors(), getArticles()]);
@@ -12,7 +14,7 @@ export async function getStaticPaths() {
 }
 const { p, tulisan } = Astro.props;
 ---
-<Base page="penulis" title={`${p.name} — ${NAMA}`} description={p.bio} image={p.photo.src}>
+<Base page="penulis" title={`${p.name} — ${NAMA}`} description={p.bio} image={p.photo.src || undefined} crumbs={[{ name: 'Tentang kami', path: '/tentang' }, { name: p.name, path: penulisUrl(p.id) }]} jsonLd={[person(Astro.site!, p)]}>
   <div id="isi">
     <div class="wrap">
       <header class="profil">

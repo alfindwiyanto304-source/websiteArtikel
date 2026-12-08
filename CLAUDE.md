@@ -10,19 +10,24 @@ Situs media kreatif Indonesia, terinspirasi **It's Nice That** (itsnicethat.com)
 Ini proyek terpisah dari DUG Press (dugpress.com). Jangan dicampur.
 
 ## Teknologi
-Astro 7 (situs statis, TypeScript strict), tanpa Tailwind atau library UI. Deploy ke Vercel.
-Perintah: `npm run dev`, `npm run build` (menjalankan `astro check` dulu), `npm run preview`.
+Astro 7 (situs statis, TypeScript strict) + Keystatic (CMS), tanpa Tailwind atau library UI.
+React hanya dipakai admin Keystatic; halaman pembaca tidak memuatnya. Deploy ke Vercel
+(repo GitHub: alfindwiyanto304-source/websiteArtikel).
+Perintah: `npm run dev` (admin di http://127.0.0.1:4321/keystatic), `npm run build`
+(menjalankan `astro check` dulu), `npm run preview`.
 `_legacy/` berisi versi HTML lama sebagai cadangan dan acuan tampilan; jangan diubah atau dihapus.
 
 ## Struktur
 ```
 src/content/articles/   Artikel (.md, nama file = slug)
-src/data/               Data JSON: authors, series, rubrik, kabar, kontak, studio, disiplin
+src/data/               authors/ dan series/ (satu JSON per entri), rubrik, kabar, kontak, studio, disiplin
 src/content.config.ts   Schema Zod semua isi
-src/layouts/Base.astro  head, strip atas, header, menu, cari, footer
+keystatic.config.ts     Kolom admin
+src/keystatic/          Kolom kustom admin (tanggal WIB, penghitung karakter)
+src/layouts/Base.astro  head + meta SEO, strip atas, header, menu, cari, footer
 src/components/         Komponen
 src/scripts/            JavaScript browser (hanya untuk yang interaktif)
-src/lib/                content.ts (pembaca konten), url.ts (pembuat URL)
+src/lib/                content.ts (pembaca konten), url.ts, jsonld.ts (schema.org)
 src/pages/              Halaman + rss.xml, sitemap.xml, robots.txt
 src/styles/global.css   Semua gaya
 ```
@@ -30,11 +35,15 @@ src/styles/global.css   Semua gaya
 ## Hal yang perlu dijaga
 - URL situs hanya di `site` pada `astro.config.mjs`. URL tanpa garis miring di akhir.
 - Link internal dibuat lewat `src/lib/url.ts`.
+- Kolom konten harus sama di `src/content.config.ts` dan `keystatic.config.ts`.
+- Slug artikel = nama file. Kolom `slug` di frontmatter contoh diabaikan.
+- Admin ikut di-build hanya bila environment variable mode github lengkap (lihat `astro.config.mjs`).
+  Mode github belum disiapkan (GitHub App belum dibuat) dan belum pernah diuji online.
 - `#shell-top` memakai `display: contents` supaya header sticky berfungsi; jangan diubah.
 - `compressHTML: true` disengaja: mode bawaan menghapus spasi antar elemen dan menggeser tata letak.
 - Markdown memakai prosesor Sätteri bawaan; penataan badan artikel ada di `ArticleBody.astro`.
 - Slug artikel: huruf kecil, 3–6 kata, kata kunci utama, tanpa "yang", "untuk", "sebagai", "dan", "di".
-- Cara menambah artikel ada di README.md.
+- Cara menulis artikel dan arti kolom SEO ada di README.md.
 
 ## Arah desain (sudah disetujui pengguna; jangan diubah tanpa diminta)
 - **Editorial dan tenang.** Ruang kosong lega, gambar jadi pusat perhatian, tanpa bingkai,
@@ -64,9 +73,9 @@ telepon. Foto contoh dari picsum.photos (butuh internet). Formulir kirim karya d
 demo dan belum terhubung ke server.
 
 ## Kemungkinan langkah berikutnya
-- Ganti nama media dan konten contoh dengan yang asli; pakai gambar sendiri di `src/assets/`.
+- Ganti nama media dan konten contoh dengan yang asli.
+- Buat GitHub App supaya admin bisa dipakai online (langkah di README.md).
 - Sambungkan formulir ke layanan email/form.
-- Push ke GitHub dan deploy ke Vercel (belum dilakukan).
 - Bila dibutuhkan: draf / jadwal terbit untuk artikel.
 
 ## Cara kerja

@@ -1,6 +1,7 @@
 # Nama Media — website
 
-Situs media kreatif, dibuat dengan [Astro](https://astro.build) sebagai situs statis.
+Situs media kreatif, dibuat dengan [Astro](https://astro.build) sebagai situs statis,
+dengan [Keystatic](https://keystatic.com) sebagai CMS.
 Versi HTML lama disimpan di `_legacy/` sebagai cadangan.
 
 ## Menjalankan
@@ -9,114 +10,196 @@ Butuh Node.js 22.23.4 atau lebih baru.
 
 ```bash
 npm install        # sekali saja
-npm run dev        # server lokal di http://localhost:4321
-npm run build      # cek tipe + isi, lalu hasil jadi di dist/
-npm run preview    # melihat hasil build
+npm run dev        # situs di http://127.0.0.1:4321, admin di /keystatic
+npm run build      # cek tipe + isi, lalu bangun situs
+npm run preview    # melihat hasil build (hanya tanpa mode github)
 ```
 
-Situs tidak lagi bisa dibuka dengan klik dua kali; pakai `npm run dev`.
 Font (Google Fonts) dan foto contoh (picsum.photos) butuh internet.
+
+## Membuka admin
+
+1. Jalankan `npm run dev`.
+2. Buka **http://127.0.0.1:4321/keystatic**
+
+Di komputer, admin memakai mode **local**: tanpa login, dan tombol *Save / Create* langsung menulis
+file di folder proyek. Perubahan baru tampil di situs online setelah di-commit dan di-push:
+
+```bash
+git add -A
+git commit -m "Tambah artikel baru"
+git push
+```
+
+Di Vercel, admin **belum aktif** sampai mode github disiapkan (lihat di bawah).
+
+| Menu admin | Isi | File |
+|---|---|---|
+| Artikel | Semua tulisan | `src/content/articles/*.md` |
+| Penulis | Tim redaksi | `src/data/authors/*.json` |
+| Seri | Rangkaian tulisan | `src/data/series/*.json` |
+| Kabar singkat, Kontak, Alamat studio | Data situs | `src/data/kabar.json`, `kontak.json`, `studio.json` |
+
+Rubrik dan daftar disiplin tidak bisa diubah dari admin (rubrik terikat dengan tata letak beranda).
+
+## Menulis artikel baru
+
+1. Admin → **Artikel** → **Add**.
+2. Isi **Judul**. Slug terisi otomatis; pendekkan jadi 3–6 kata kunci, huruf kecil, tanpa
+   "yang", "untuk", "sebagai", "dan", "di". Jangan diubah setelah terbit, karena alamat lama akan mati.
+3. Isi **Pengantar, Rubrik, Penulis, Tag** (tag pertama dipakai di "Lainnya dari"),
+   **Tanggal terbit** (WIB), **Lama baca**. Seri boleh kosong.
+4. **Foto utama:** *Unggah gambar*, lalu isi **Teks alt**. Isi **Kredit foto** bila perlu.
+5. Tulis **Isi artikel**. Gambar di tengah teks: tombol gambar di toolbar; kolom *Title* gambar
+   menjadi keterangannya. Beri baris tersendiri untuk tiap gambar.
+6. Opsional: **Galeri**, **Info lanjut**, **SEO**.
+7. Klik **Create**.
+
+Aturan yang **tidak** dicegah admin tetapi menggagalkan build:
+
+- Foto utama kosong (harus unggahan, atau URL beserta lebar dan tinggi).
+- Rubrik **Bekal** tanpa **Kutipan jawaban**.
+- Menghapus penulis atau seri yang masih dipakai artikel.
+
+Jalankan `npm run build` sebelum push; pesan errornya menyebut file dan kolomnya.
+Kalau terlanjur ter-push, Vercel gagal mem-build dan versi situs sebelumnya tetap tampil.
+
+Catatan:
+
+- **Kalimat penutup** bergaya miring ditulis sebagai satu paragraf berisi:
+  `<p class="penutup">Kalimatnya.</p>`
+- Di artikel contoh, baris itu dan gambar dari URL luar tampil sebagai kode di editor. Biarkan saja;
+  isinya tersimpan utuh.
+- Menyimpan artikel lama merapikan gaya penulisan YAML-nya (tanda kutip, bentuk daftar). Nilainya sama.
+- Tanggal di masa depan **tetap langsung terbit**; belum ada draf atau jadwal terbit.
+- Urutan artikel mengikuti tanggal terbit. Sorotan beranda selalu artikel terbaru.
+- Blok "Karya" di beranda mengambil dua artikel Karya **terlama** dan satu **terbaru**
+  (perilaku dari versi lama; ubah di `src/pages/index.astro` bila ingin lain).
+- Strip atas menautkan seri `obrolan-studio` dan `talenta-baru`. Jangan hapus keduanya, atau ubah
+  tautannya di `src/layouts/Base.astro`.
+
+## Kolom SEO
+
+Semua opsional. Grup **SEO** ada di bagian bawah panel artikel.
+
+| Kolom | Fungsi | Kalau kosong |
+|---|---|---|
+| Judul SEO | Judul tab dan hasil pencarian, dipakai persis seperti ditulis (tanpa " — Nama Media"). Diperingatkan di atas 60 karakter. | Judul artikel + " — Nama Media" |
+| Meta description | Cuplikan di hasil pencarian dan saat dibagikan. Diperingatkan di atas 155 karakter. | Pengantar (Bekal: kutipan + peran) |
+| Gambar Open Graph | Gambar saat tautan dibagikan. Ideal 1200×630. | Foto utama |
+| Kata kunci utama | Masuk ke data terstruktur (`keywords`) bersama tag. Tidak tampil di halaman. | Hanya tag |
+| Canonical URL | Alamat asli bila tulisan ini salinan dari situs lain. | Alamat artikel ini |
+| Noindex | Minta mesin pencari tidak menampilkan halaman ini. | Boleh diindeks |
+
+Artikel **noindex** atau yang canonical-nya ke alamat lain **tidak masuk sitemap**. Keduanya tetap
+tampil di situs, pencarian internal, dan RSS.
+
+Otomatis di semua halaman: title, meta description, canonical, Open Graph, Twitter card,
+`/sitemap.xml`, `/robots.txt`, `/rss.xml`, dan data terstruktur schema.org
+(Organization + WebSite di semua halaman, NewsArticle di artikel, Person di halaman penulis,
+BreadcrumbList di semua halaman selain beranda dan 404).
+
+## Mode github: admin online
+
+Belum dikerjakan. Dengan mode ini penulis login memakai GitHub di `https://<domain>/keystatic`,
+dan setiap *Save* menjadi commit di repo (Vercel lalu menerbitkannya).
+
+**1. Buat GitHub App (di komputer)**
+
+1. Salin `.env.example` menjadi `.env`, lalu isi dua baris ini:
+   ```
+   PUBLIC_KEYSTATIC_STORAGE=github
+   PUBLIC_KEYSTATIC_GITHUB_REPO=alfindwiyanto304-source/websiteArtikel
+   ```
+2. `npm run dev`, buka http://127.0.0.1:4321/keystatic.
+3. Ikuti layar pembuatan GitHub App. Di kolom *deployed URL*, isi alamat situs di Vercel.
+   Login sebagai pemilik repo.
+4. Saat diminta memasang App, pilih **Only select repositories** → repo ini saja.
+5. Keystatic menambahkan ke `.env`: `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`,
+   `KEYSTATIC_SECRET`, `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`.
+
+**2. Periksa alamat callback**
+
+Di GitHub → *Settings → Developer settings → GitHub Apps* → App tadi, pastikan *Callback URL* memuat:
+
+```
+https://<domain>/api/keystatic/github/oauth/callback
+http://127.0.0.1:4321/api/keystatic/github/oauth/callback
+```
+
+**3. Isi di Vercel**
+
+*Project → Settings → Environment Variables*: masukkan keenam variabel dari `.env`, lalu **Redeploy**.
+Jangan pernah meng-commit `.env` (sudah diabaikan Git).
+
+**4. Memberi akses penulis**
+
+Tambahkan akun GitHub mereka sebagai *collaborator* repo dengan akses *Write*.
+
+Untuk kembali menulis lokal di komputer, kosongkan `PUBLIC_KEYSTATIC_STORAGE` di `.env`.
+Bila variabel di Vercel belum lengkap, admin tidak ikut di-build (ada peringatan di log build),
+sehingga tidak pernah ada admin tanpa login.
 
 ## Struktur
 
 ```
-astro.config.mjs        URL situs (satu-satunya tempat) dan pengaturan Astro
+astro.config.mjs        URL situs (satu-satunya tempat), kapan admin ikut di-build
+keystatic.config.ts     Kolom-kolom admin
 vercel.json             Pengaturan Vercel
+.env.example            Daftar environment variable
 src/
   config.ts             Nama media, tagline, deskripsi, gambar berbagi
-  content.config.ts     Aturan isian (schema Zod)
-  content/articles/     Satu file .md per artikel
-  data/                 authors, series, rubrik, kabar, kontak, studio, disiplin (JSON)
-  assets/               Gambar asli
-  layouts/Base.astro    <head>, strip atas, header, menu, cari, footer
+  content.config.ts     Aturan isian (schema Zod); harus sejalan dengan keystatic.config.ts
+  content/articles/     Satu file .md per artikel (nama file = slug)
+  data/                 authors/, series/, rubrik, kabar, kontak, studio, disiplin
+  assets/               Gambar (unggahan admin masuk ke assets/articles/ dan assets/authors/)
+  keystatic/            Kolom kustom admin (tanggal WIB, penghitung karakter)
+  layouts/Base.astro    <head>, meta SEO, strip atas, header, menu, cari, footer
   components/           Header, MenuOverlay, SearchOverlay, Footer, Card, Block, Rail, Tags, ShareLinks, dll.
   scripts/              JavaScript browser (menu, cari, progres baca, salin tautan, formulir)
-  lib/                  Pembaca konten dan pembuat URL
+  lib/                  Pembaca konten, pembuat URL, data terstruktur (jsonld.ts)
   pages/                Satu file per halaman, plus rss.xml, sitemap.xml, robots.txt
   styles/global.css     Semua gaya
 ```
 
-## Menambah artikel
+## Format file artikel
 
-Buat file di `src/content/articles/`. **Nama file harus sama dengan `slug`.**
-Slug: huruf kecil, 3–6 kata, berisi kata kunci utama, tanpa "yang", "untuk", "sebagai", "dan", "di".
-
-Contoh `src/content/articles/mural-kampung-pesisir.md`:
+Admin menulis file seperti ini. Bisa juga dibuat atau diubah manual.
 
 ```markdown
 ---
-title: "Mural di kampung pesisir yang digambar bersama nelayan"
-slug: mural-kampung-pesisir
-deck: "Pengantar satu atau dua kalimat."
+title: Mural di kampung pesisir yang digambar bersama nelayan
+deck: Pengantar satu atau dua kalimat.
 rubrik: karya                # karya | sudut | bekal | skena
-tags: ["Seni", "Ruang"]      # tag pertama dipakai di "Lainnya dari"
-author: dimas                # id di src/data/authors.json
-series: kota-ke-kota         # opsional, id di src/data/series.json
-date: 2026-12-10T09:00:00+07:00
-readingTime: 5               # menit
+author: dimas                # nama file di src/data/authors/
+series: kota-ke-kota         # opsional, nama file di src/data/series/
+tags:
+  - Seni
+date: '2026-12-10T09:00:00+07:00'
+readingTime: 5
 sponsored: false
 cover:
-  src: ../../assets/mural-kampung-pesisir/utama.jpg
-gallery:                     # opsional
-  - src: ../../assets/mural-kampung-pesisir/01.jpg
-    caption: "Dinding dermaga"
-  - src: ../../assets/mural-kampung-pesisir/02.jpg
-credit: "Nama Kreator: Nama Proyek (© Nama Kreator, 2026)"   # opsional
-links:                       # opsional, tampil di "Info lanjut"
-  - label: situs-kreator.com
-    url: https://situs-kreator.com
+  upload: ../../assets/articles/mural-kampung-pesisir/utama.jpg
+  alt: Mural ikan di dinding dermaga
+gallery: []
+links: []
+seo:                         # opsional
+  title: Mural kampung pesisir karya warga
 ---
 
-Paragraf pembuka. Tautan ditulis [seperti ini](https://contoh.id).
-
-![Deskripsi gambar](../../assets/mural-kampung-pesisir/sisip.jpg "Judul karya, tahun. © Nama kreator")
-
-Paragraf berikutnya.
-
-<p class="penutup">Kalimat penutup bergaya miring, boleh dengan <a href="https://contoh.id">tautan</a>.</p>
+Paragraf pembuka.
 ```
 
-Kolom tambahan:
-
-- `tanya`: **wajib untuk rubrik `bekal`**. Isinya kutipan jawaban, dan `deck` diisi peran penjawab (mis. "Art director").
-- `jenis`: untuk rubrik `sudut`, mis. `Esai` atau `Wawancara`.
-
-Gambar di badan artikel harus berdiri sendiri di satu paragraf (ada baris kosong sebelum dan
-sesudahnya). Teks dalam tanda kutip setelah alamat gambar menjadi keterangannya.
-
-### Gambar
-
-- **Gambar sendiri:** simpan di `src/assets/`. Lebar dan tinggi dibaca otomatis, dan gambar
-  diubah ke WebP (lebar maksimal 1800px) saat build. Gambar di badan artikel diproses Astro apa adanya.
-- **Gambar dari URL luar:** wajib menulis `width` dan `height`:
-
-  ```yaml
-  cover:
-    src: https://picsum.photos/seed/contoh/1200/800
-    width: 1200
-    height: 800
-  ```
-
-  Di badan artikel, rasio gambar luar hanya terbaca otomatis untuk picsum.photos. Pakai gambar lokal
-  untuk artikel asli.
-
-Isian yang salah (rubrik, penulis, seri, tipe data, nama kolom) menggagalkan `npm run build`
-dengan pesan yang menyebut file dan kolomnya.
-
-### Yang perlu diketahui
-
-- Urutan artikel mengikuti `date`. Sorotan beranda selalu artikel terbaru.
-- Tanggal di masa depan **tetap langsung terbit**; belum ada jadwal terbit atau draf.
-- Blok "Karya" di beranda mengambil dua artikel Karya **terlama** dan satu **terbaru**
-  (perilaku ini dibawa dari versi lama; ubah di `src/pages/index.astro` bila ingin lain).
+Gambar dari URL luar memakai `src`, `width`, `height` sebagai ganti `upload`.
+Kolom baru harus didaftarkan di `src/content.config.ts` **dan** `keystatic.config.ts`;
+Keystatic menolak membuka file yang punya kolom tak terdaftar.
 
 ## Mengganti hal lain
 
 | Yang diganti | Tempat |
 |---|---|
-| Domain / URL situs | `site` di `astro.config.mjs` (canonical, Open Graph, sitemap, robots, RSS ikut) |
+| Domain / URL situs | `site` di `astro.config.mjs` (canonical, Open Graph, sitemap, robots, RSS, data terstruktur ikut) |
 | Nama media | `NAMA` di `src/config.ts` |
-| Tim, seri, kontak, alamat, kabar singkat | `src/data/*.json` |
 | Teks halaman (tentang, beriklan, privasi, dll.) | `src/pages/*.astro` |
 | Teks rail di beranda | `src/pages/index.astro` |
 | Email `@namamedia.id` di teks halaman | cari `namamedia.id` di `src/` |
@@ -126,22 +209,13 @@ karya masih demo, belum terhubung ke server.
 
 ## Deploy ke Vercel
 
-Situs ini statis, tanpa SSR dan tanpa adapter.
+Repo sudah tersambung ke Vercel; setiap `git push` terbit otomatis.
+Preset **Astro**, perintah build `npm run build`. Halaman pembaca selalu statis; adapter Vercel
+hanya dipakai untuk rute admin saat mode github aktif.
 
-**Lewat GitHub (disarankan):**
+Gunakan `git push`, jangan unggah file lewat browser GitHub (folder bisa tidak ikut).
 
-1. Buat repo kosong di GitHub, lalu:
-   ```bash
-   git remote add origin <alamat-repo>
-   git push -u origin HEAD
-   ```
-2. Di [vercel.com](https://vercel.com): *Add New → Project*, pilih repo tersebut.
-3. Preset terdeteksi sebagai **Astro** (build `npm run build`, output `dist`). Klik *Deploy*.
-4. Setiap `git push` berikutnya terbit otomatis.
-
-**Lewat terminal:** `npx vercel` untuk pratinjau, `npx vercel --prod` untuk produksi.
-
-Setelah alamat atau domain pasti, ubah `site` di `astro.config.mjs`, lalu deploy ulang.
+Setelah alamat atau domain pasti, ubah `site` di `astro.config.mjs`, lalu push.
 
 ## Palet & huruf
 

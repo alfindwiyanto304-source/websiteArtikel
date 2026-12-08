@@ -12,6 +12,7 @@ npm-debug.log*
 # environment & rahasia
 .env
 .env.*
+!.env.example
 
 # Vercel
 .vercel/

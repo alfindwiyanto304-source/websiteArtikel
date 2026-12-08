@@ -7,7 +7,7 @@ import { getDisiplin } from '../lib/content';
 import { seriUrl } from '../lib/url';
 const disiplin = await getDisiplin();
 ---
-<Base page="kirim" title={`Kirim karya — ${NAMA}`} description="Panduan dan formulir untuk mengirim karya ke redaksi. Kami membaca setiap kiriman.">
+<Base page="kirim" title={`Kirim karya — ${NAMA}`} crumbs={[{ name: 'Kirim karya', path: '/kirim-karya' }]} description="Panduan dan formulir untuk mengirim karya ke redaksi. Kami membaca setiap kiriman.">
   <div id="isi">
     <div class="wrap">
       <PageHead label="Kirim karya" title="Tunjukkan apa yang sedang kamu kerjakan." intro="Kami membaca setiap kiriman. Tidak semuanya bisa dimuat, tapi semuanya dilihat. Baca panduan singkat ini sebelum mengirim." />

@@ -9,7 +9,7 @@ const nl = [
   { name: 'Undangan Acara', when: 'Sesekali', desc: 'Undangan pertama untuk Obrolan Studio, lokakarya, dan pameran yang kami selenggarakan.', on: false },
 ];
 ---
-<Base page="newsletter" title={`Newsletter — ${NAMA}`} description="Tiga newsletter gratis: Edisi Jumat, Lowongan Kreatif, dan Undangan Acara.">
+<Base page="newsletter" title={`Newsletter — ${NAMA}`} crumbs={[{ name: 'Newsletter', path: '/newsletter' }]} description="Tiga newsletter gratis: Edisi Jumat, Lowongan Kreatif, dan Undangan Acara.">
   <div id="isi">
     <div class="wrap">
       <PageHead label="Newsletter" title="Arsip kreatif, langsung ke inbox." intro="Tiga newsletter gratis. Pilih yang kamu mau, berhenti kapan saja." />

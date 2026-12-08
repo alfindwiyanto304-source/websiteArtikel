@@ -3,4 +3,4 @@
 interface Props { src: string; ratio: string; alt?: string; lazy?: boolean }
 const { src, ratio, alt = '', lazy = true } = Astro.props;
 ---
-<div class="img" style={`aspect-ratio:${ratio}`}><img src={src} alt={alt} loading={lazy ? 'lazy' : undefined}></div>
+<div class="img" style={`aspect-ratio:${ratio}`}>{src && <img src={src} alt={alt} loading={lazy ? 'lazy' : undefined}>}</div>

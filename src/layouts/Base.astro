@@ -5,6 +5,8 @@ import MenuOverlay from '../components/MenuOverlay.astro';
 import SearchOverlay from '../components/SearchOverlay.astro';
 import Footer from '../components/Footer.astro';
 import { DESKRIPSI, GAMBAR_BERBAGI, NAMA } from '../config';
+import { getStudio } from '../lib/content';
+import { graph, type Crumb } from '../lib/jsonld';
 import { seriUrl } from '../lib/url';
 
 interface Props {
@@ -15,12 +17,20 @@ interface Props {
   image?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
+  /** Canonical khusus (isian CMS). Kosong = alamat halaman ini. */
+  canonical?: string | undefined;
+  imageAlt?: string | undefined;
+  /** Jalur remah roti setelah Beranda, termasuk halaman ini. */
+  crumbs?: Crumb[];
+  /** Node schema.org tambahan untuk halaman ini. */
+  jsonLd?: object[];
 }
 
-const { page, title, description = DESKRIPSI, image = GAMBAR_BERBAGI, type = 'website', noindex = false } = Astro.props;
+const { page, title, description = DESKRIPSI, image = GAMBAR_BERBAGI, type = 'website', noindex = false, canonical: khusus, imageAlt, crumbs = [], jsonLd = [] } = Astro.props;
 const path = Astro.url.pathname.replace(/(?<=.)\/$/, '');
-const canonical = new URL(path, Astro.site).href;
+const canonical = khusus ?? new URL(path, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
+const ld = graph(Astro.site!, await getStudio(), crumbs, jsonLd);
 ---
 
 <!doctype html>
@@ -30,7 +40,8 @@ const ogImage = new URL(image, Astro.site).href;
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content={description}>
-  {noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={canonical}>}
+  {noindex && <meta name="robots" content="noindex">}
+  {(!noindex || khusus) && <link rel="canonical" href={canonical}>}
   <meta property="og:site_name" content={NAMA}>
   <meta property="og:locale" content="id_ID">
   <meta property="og:type" content={type}>
@@ -38,10 +49,13 @@ const ogImage = new URL(image, Astro.site).href;
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={ogImage}>
+  {imageAlt && <meta property="og:image:alt" content={imageAlt}>}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content={title}>
   <meta name="twitter:description" content={description}>
   <meta name="twitter:image" content={ogImage}>
+  {imageAlt && <meta name="twitter:image:alt" content={imageAlt}>}
+  <script type="application/ld+json" is:inline set:html={ld}></script>
   <link rel="alternate" type="application/rss+xml" title={NAMA} href="/rss.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

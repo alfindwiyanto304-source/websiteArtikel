@@ -7,8 +7,9 @@ import { NAMA } from '../config';
 import { getAuthors } from '../lib/content';
 import { penulisUrl } from '../lib/url';
 const tim = await getAuthors();
+const angka = ['Nol', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh', 'Sebelas', 'Dua belas'];
 ---
-<Base page="tentang" title={`Tentang kami — ${NAMA}`} description="Kami mencatat karya kreatif Indonesia, satu cerita setiap hari. Kenali redaksi dan prinsip kami.">
+<Base page="tentang" title={`Tentang kami — ${NAMA}`} crumbs={[{ name: 'Tentang kami', path: '/tentang' }]} description="Kami mencatat karya kreatif Indonesia, satu cerita setiap hari. Kenali redaksi dan prinsip kami.">
   <div id="isi">
     <div class="wrap">
       <PageHead big label="Tentang kami" title="Kami mencatat karya kreatif Indonesia, satu cerita setiap hari." />
@@ -32,7 +33,7 @@ const tim = await getAuthors();
         </ol>
       </Block>
 
-      <Block title="Tim redaksi" desc="Enam orang yang menulis, menyunting, memotret, dan merancang setiap halaman." id="tim">
+      <Block title="Tim redaksi" desc={`${angka[tim.length] ?? tim.length} orang yang menulis, menyunting, memotret, dan merancang setiap halaman.`} id="tim">
         <div class="tim">{tim.map((t) => (
           <a class="orang" href={penulisUrl(t.id)}>
             <Figure src={t.photo.src} ratio="4/5" />

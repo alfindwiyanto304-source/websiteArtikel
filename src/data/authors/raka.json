@@ -1,0 +1,12 @@
+{
+  "order": 6,
+  "name": "Raka Mahendra",
+  "role": "Desainer & Fotografer",
+  "email": "raka@namamedia.id",
+  "bio": "Raka merancang tampilan situs dan memotret sebagian besar liputan studio kami.",
+  "photo": {
+    "src": "https://picsum.photos/seed/tim-raka/600/750",
+    "width": 600,
+    "height": 750
+  }
+}

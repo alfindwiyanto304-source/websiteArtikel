@@ -1,0 +1,12 @@
+{
+  "order": 4,
+  "name": "Dimas Anggara",
+  "role": "Penulis",
+  "email": "dimas@namamedia.id",
+  "bio": "Dimas menulis tentang fotografi, film, dan arsip. Ia juga mengelola seri Dari Kota ke Kota.",
+  "photo": {
+    "src": "https://picsum.photos/seed/tim-dimas/600/750",
+    "width": 600,
+    "height": 750
+  }
+}
