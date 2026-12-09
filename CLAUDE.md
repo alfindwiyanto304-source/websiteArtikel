@@ -67,6 +67,13 @@ src/styles/global.css   Semua gaya
   Sorotan = artikel bercentang `sorotan` terbaru (atau artikel terbaru); Wajib baca = bercentang `wajibBaca`,
   dilengkapi artikel terpanjang hingga 3.
 - **Rail kiri** (`.block` + `.rail`) masih dipakai di halaman selain beranda.
+- **Gerak** (`src/scripts/motion.ts`, tanpa library): muncul saat di-scroll (fade + naik 28px, 0,9 dtk,
+  berurutan), paralaks halus di Sorotan, slider Kabar singkat (panah + titik, kartu di tepi memudar),
+  bilah turun saat menggulir ke bawah, video tanpa suara autoplay saat terlihat + tombol jeda.
+  Harus tetap mati untuk `prefers-reduced-motion`; isi tidak boleh tersembunyi bila JS gagal
+  (kelas `js-motion` dipasang di <head> dengan pengaman 3 detik).
+- **Video**: kolom `video` artikel (MP4 + WebM cadangan, unggah ke `public/video` atau URL). File yang
+  ditaruh manual harus lewat kolom URL; kolom unggah Keystatic membuang alamat yang bukan unggahannya.
 - **Halaman artikel** mengikuti ritme artikel It's Nice That: foto utama dulu, lalu judul, pengantar,
   info 2 kolom (penulis/tanggal/baca/seri + tag), teks 680px rata kiri di kolom 960px yang di tengah,
   kutipan di dalam paragraf, galeri dikumpulkan di akhir, kredit + bagikan, panel "Info lanjut +

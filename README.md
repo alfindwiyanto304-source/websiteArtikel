@@ -52,7 +52,7 @@ Daftar **category** dan disiplin tidak diubah dari admin, tetapi dari file (liha
 4. **Foto utama:** *Unggah gambar*, lalu isi **Teks alt**. Isi **Kredit foto** bila perlu.
 5. Tulis **Isi artikel**. Gambar di tengah teks: tombol gambar di toolbar; kolom *Title* gambar
    menjadi keterangannya. Beri baris tersendiri untuk tiap gambar.
-6. Opsional: **Galeri**, **Info lanjut**, **SEO**, centang **Sorotan beranda** / **Wajib baca**.
+6. Opsional: **Video utama**, **Galeri**, **Info lanjut**, **SEO**, centang **Sorotan beranda** / **Wajib baca**.
 7. Klik **Create**.
 
 Aturan yang **tidak** dicegah admin tetapi menggagalkan build:
@@ -76,7 +76,40 @@ Catatan:
 - **Sorotan beranda:** artikel bercentang *Sorotan beranda* yang paling baru; bila tidak ada, artikel terbaru.
 - **Wajib baca:** artikel bercentang *Wajib baca* (terbaru dulu, maks. 3); sisanya diisi otomatis dengan
   artikel berwaktu baca terlama.
-- **Kabar singkat** boleh diberi gambar kecil (persegi); tanpa gambar tampil kotak abu.
+- **Kabar singkat** boleh diberi gambar kecil (persegi); tanpa gambar tampil kotak abu. Semua kabar tampil
+  sebagai slider (panah + titik halaman); 4 per layar di desktop.
+
+## Video
+
+**Video utama** (kolom di admin) menggantikan foto utama di halaman artikel dan, bila artikelnya jadi
+Sorotan, di beranda. Video diputar otomatis **tanpa suara**, berulang, dan hanya saat terlihat di layar;
+pembaca bisa menjedanya lewat tombol di pojok. Pengguna yang memilih "kurangi gerakan" di perangkatnya
+tidak mendapat autoplay. Foto utama tetap wajib (poster, kartu, gambar bagikan).
+
+- Isi **MP4** (dibaca semua browser) dan bila ada **WebM** sebagai cadangan.
+- *Unggah* menyimpan file ke `public/video/<slug>/`; atau isi kolom URL (layanan video lain, atau file
+  yang ditaruh manual di `public/video`, ditulis `/video/nama.mp4`). File yang ditaruh manual **harus**
+  lewat kolom URL: kolom *Unggah* mengosongkan alamat yang tidak diunggah dari admin.
+- Jaga ukuran di bawah ±10 MB (mis. 1080p, 10–20 detik, tanpa audio). File besar membuat repo berat;
+  untuk video panjang pakai layanan video dan kolom URL.
+
+**Video di tengah teks:** tulis satu paragraf yang hanya berisi tautan ke file videonya, boleh dua
+(MP4 lalu WebM). Teks tautan pertama menjadi keterangan. Video ini memakai tombol kontrol biasa dan
+datanya baru dimuat saat mendekati layar.
+
+```
+[Proses di studio. © Nama kreator](/video/contoh/bunga.mp4) [WebM](/video/contoh/bunga.webm)
+```
+
+Video contoh di `public/video/contoh/` adalah klip CC0 dari MDN; hapus bila sudah ada video asli
+(juga dari artikel `ilustrator-arsip-visual-pasar-tradisional`).
+
+## Animasi
+
+Semua di `src/scripts/motion.ts` dan bagian "Gerak, slider & video" di `global.css`, tanpa library:
+kartu dan judul bagian muncul pelan saat di-scroll (`data-reveal`), foto/video Sorotan bergeser sedikit
+(paralaks, `data-parallax`), bilah mengambang turun saat menggulir ke bawah dan kembali saat ke atas.
+Semuanya mati bila pengguna memilih "kurangi gerakan".
 - **Kutipan jawaban** (`tanya`) opsional untuk semua category. Bila diisi, tampil di depan pengantar
   (kartu, halaman artikel, RSS); bila kosong, artikel tampil biasa.
 - Beranda menampilkan 3 artikel terbaru dari tiap category.
@@ -195,7 +228,7 @@ src/
   keystatic/            Kolom kustom admin (tanggal WIB, penghitung karakter)
   layouts/Base.astro    <head>, meta SEO, header, bilah category, menu, cari, footer
   components/           Header, BilahCategory, MenuOverlay, SearchOverlay, Footer, Card, KartuRingkas, Block, Rail, Tags, ShareLinks, dll.
-  scripts/              JavaScript browser (menu, cari, progres baca, salin tautan, formulir)
+  scripts/              JavaScript browser (menu, cari, progres baca, salin tautan, formulir, motion)
   lib/                  Pembaca konten, pembuat URL, data terstruktur (jsonld.ts)
   pages/                Satu file per halaman, plus rss.xml, sitemap.xml, robots.txt
   styles/global.css     Semua gaya

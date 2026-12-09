@@ -4,6 +4,8 @@ import Base from '../../layouts/Base.astro';
 import ArticleBody from '../../components/ArticleBody.astro';
 import Card from '../../components/Card.astro';
 import Figure from '../../components/Figure.astro';
+import VideoLatar from '../../components/VideoLatar.astro';
+import TombolVideo from '../../components/TombolVideo.astro';
 import ShareLinks from '../../components/ShareLinks.astro';
 import Tags from '../../components/Tags.astro';
 import { NAMA } from '../../config';
@@ -55,7 +57,9 @@ const ld = newsArticle(Astro.site!, a, { url: canonical ?? url, description: des
   <article id="artikel">
     <div class="wrap">
       <div class="art">
-        <figure class="art-hero"><Figure src={a.cover.src} ratio="3/2" alt={a.cover.alt ?? ''} /></figure>
+        {a.video
+          ? <figure class="art-hero art-video" data-video><div class="img" style="aspect-ratio:3/2"><VideoLatar video={a.video} poster={a.cover.src} label={a.cover.alt || a.title} /></div><TombolVideo /></figure>
+          : <figure class="art-hero"><Figure src={a.cover.src} ratio="3/2" alt={a.cover.alt ?? ''} lazy={false} /></figure>}
 
         <header class="art-head">
           <a class="label cat" href={categoryUrl(a.category.id)}>{a.category.name}</a>
@@ -82,7 +86,7 @@ const ld = newsArticle(Astro.site!, a, { url: canonical ?? url, description: des
         {a.gallery.length > 0 && <>
           <div class="gallery-label"><span class="label">Galeri</span><span class="meta">{a.credit}</span></div>
           <div class="gallery">{a.gallery.map((f, i) => (
-            <figure><Figure src={f.src} ratio={`${f.width}/${f.height}`} /><figcaption class="meta">{f.caption ?? `${String(i + 1).padStart(2, '0')} / ${a.gallery.length}`}</figcaption></figure>
+            <figure data-reveal><Figure src={f.src} ratio={`${f.width}/${f.height}`} /><figcaption class="meta">{f.caption ?? `${String(i + 1).padStart(2, '0')} / ${a.gallery.length}`}</figcaption></figure>
           ))}</div>
         </>}
 

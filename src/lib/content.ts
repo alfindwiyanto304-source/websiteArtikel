@@ -86,6 +86,7 @@ export async function getArticles() {
         category,
         tanggal: tanggal.format(d.date),
         cover: await resolvePicture(d.cover),
+        video: resolveVideo(d.video),
         gallery: await Promise.all(d.gallery.map(resolvePicture)),
       };
     }),
@@ -93,6 +94,15 @@ export async function getArticles() {
 
   return list.sort((a, b) => b.date.getTime() - a.date.getTime() || a.slug.localeCompare(b.slug));
 }
+
+/** Video utama: unggahan didahulukan, lalu URL. Kosong = tanpa video. */
+function resolveVideo(v: CollectionEntry<'articles'>['data']['video']) {
+  const mp4 = v?.mp4 || v?.mp4Url || undefined;
+  const webm = v?.webm || v?.webmUrl || undefined;
+  return mp4 || webm ? { mp4, webm } : undefined;
+}
+
+export type Video = NonNullable<ReturnType<typeof resolveVideo>>;
 
 /** Jumlah artikel per halaman di halaman category. */
 export const PER_HALAMAN = 12;

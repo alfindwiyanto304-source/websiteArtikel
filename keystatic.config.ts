@@ -14,6 +14,7 @@ const storage =
     : ({ kind: 'local' } as const);
 
 const gambarArtikel = { directory: 'src/assets/articles', publicPath: '../../assets/articles/' };
+const lokasiVideo = { directory: 'public/video', publicPath: '/video/' };
 const gambarPenulis = { directory: 'src/assets/authors', publicPath: '../../assets/authors/' };
 
 const wajib = { validation: { isRequired: true } } as const;
@@ -95,6 +96,18 @@ export default config({
             alt: fields.text({ label: 'Teks alt', description: 'Gambarkan isi foto untuk pembaca layar.' }),
           },
           { label: 'Foto utama (wajib)' },
+        ),
+        video: fields.object(
+          {
+            mp4: fields.file({ label: 'Unggah video MP4', description: 'Tanpa suara, sebaiknya di bawah 10 MB.', ...lokasiVideo }),
+            mp4Url: fields.text({ label: 'Atau URL video MP4', description: 'Untuk video di layanan lain, atau file yang ditaruh manual di public/video (tulis /video/nama.mp4).' }),
+            webm: fields.file({ label: 'Unggah video WebM (opsional)', description: 'Versi cadangan, biasanya lebih kecil.', ...lokasiVideo }),
+            webmUrl: fields.text({ label: 'Atau URL video WebM' }),
+          },
+          {
+            label: 'Video utama (opsional)',
+            description: 'Bila diisi, video diputar otomatis tanpa suara menggantikan foto utama di halaman artikel dan di Sorotan beranda. Foto utama tetap wajib: dipakai sebagai poster, kartu, dan gambar bagikan.',
+          },
         ),
         credit: fields.text({ label: 'Kredit foto', description: 'Tampil di "Foto utama" dan di atas galeri.' }),
         gallery: fields.array(

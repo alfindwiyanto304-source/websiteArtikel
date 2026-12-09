@@ -49,6 +49,15 @@ const articles = defineCollection({
         sorotan: z.boolean().default(false),
         wajibBaca: z.boolean().default(false),
         cover: gambarWajib(image),
+        /* video utama: file di public/video (unggahan admin) atau URL luar; foto utama jadi poster */
+        video: z
+          .strictObject({
+            mp4: z.string().nullish(),
+            mp4Url: z.string().nullish(),
+            webm: z.string().nullish(),
+            webmUrl: z.string().nullish(),
+          })
+          .optional(),
         gallery: z.array(gambarWajib(image)).default([]),
         credit: z.string().optional(),
         links: z.array(z.strictObject({ label: z.string(), url: z.string() })).default([]),

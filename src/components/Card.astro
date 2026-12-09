@@ -10,7 +10,7 @@ const { article: a, ratio, deck = true } = Astro.props;
 const href = artikelUrl(a.slug);
 ---
 
-<article class="card">
+<article class="card" data-reveal>
   <a href={href} tabindex="-1" aria-hidden="true"><Figure src={a.cover.src} ratio={ratio ?? `${a.cover.width}/${a.cover.height}`} /></a>
   <div class="meta">{a.sponsored && <><span class="sponsor">Konten Bersponsor</span> · </>}{a.category.name} · {a.tanggal}</div>
   <a class="t" href={href}><h3>{a.title}</h3></a>
