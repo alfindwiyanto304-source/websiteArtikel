@@ -28,7 +28,7 @@ if (!isDev && github && kurang.length) {
 
 export default defineConfig({
   // URL situs hanya disimpan di sini. Ganti saat domain sudah ada.
-  site: 'https://nama-media.vercel.app',
+  site: 'https://website-artikel-alpha.vercel.app',
   // halaman pembaca selalu statis; hanya rute admin yang berjalan di server
   output: 'static',
   trailingSlash: 'never',
