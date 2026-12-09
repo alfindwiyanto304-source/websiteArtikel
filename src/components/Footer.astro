@@ -1,23 +1,44 @@
 ---
-import Logo from './Logo.astro';
 import { NAMA } from '../config';
 import { getCategories, getStudio } from '../lib/content';
 import { categoryUrl } from '../lib/url';
 const [categories, studio] = await Promise.all([getCategories(), getStudio()]);
+
+const kolom = [
+  { judul: 'Category', isi: categories.map((c) => ({ nama: c.name, href: categoryUrl(c.id) })) },
+  { judul: 'Tentang', isi: [
+    { nama: 'Tentang kami', href: '/tentang' },
+    { nama: 'Tim redaksi', href: '/tentang#tim' },
+    { nama: 'Kirim karya', href: '/kirim-karya' },
+    { nama: 'Karier', href: '/karier' },
+  ] },
+  { judul: 'Kerja sama', isi: [
+    { nama: 'Beriklan', href: '/beriklan' },
+    { nama: 'Newsletter', href: '/newsletter' },
+    { nama: 'Kontak', href: '/kontak' },
+  ] },
+];
 ---
 
 <footer class="footer">
-  <div class="wrap">
+  <div class="lebar">
     <div class="footer-top">
-      <Logo />
-      <div><h3 class="label">Category</h3><ul>{categories.map((c) => <li><a href={categoryUrl(c.id)}>{c.name}</a></li>)}</ul></div>
-      <div><h3 class="label">Tentang</h3><ul><li><a href="/tentang">Tentang kami</a></li><li><a href="/tentang#tim">Tim redaksi</a></li><li><a href="/kirim-karya">Kirim karya</a></li><li><a href="/karier">Karier</a></li></ul></div>
-      <div><h3 class="label">Kerja sama</h3><ul><li><a href="/beriklan">Beriklan</a></li><li><a href="/newsletter">Newsletter</a></li><li><a href="/kontak">Kontak</a></li></ul></div>
-      <div><h3 class="label">Ikuti</h3><ul>{studio.social.slice(0, 4).map((s) => <li><a href={s.url}>{s.name}</a></li>)}</ul></div>
+      <div class="footer-studio">
+        <a class="logo" href="/">{NAMA}<em>.</em></a>
+        <p>{studio.address.split('\n').map((baris, i) => <>{i > 0 && <br />}{baris}</>)}</p>
+        <p>{studio.phone}<br />{studio.hours}</p>
+      </div>
+      {kolom.map((k) => (
+        <div>
+          <h3 class="label">{k.judul}</h3>
+          <ul>{k.isi.map((i) => <li><a href={i.href}>{i.nama}</a></li>)}</ul>
+        </div>
+      ))}
     </div>
-    <div class="footer-bottom meta">
-      <span>© <span id="tahun">{new Date().getFullYear()}</span> {NAMA}</span>
-      <span><a href="/privasi">Privasi</a> · <a href="/ketentuan">Ketentuan</a> · <a href="/aksesibilitas">Aksesibilitas</a></span>
+    <div class="footer-bottom">
+      <span>© <span id="tahun">{new Date().getFullYear()}</span> {NAMA}. Seluruh hak dilindungi.</span>
+      <span class="footer-legal"><a href="/privasi">Privasi</a><a href="/ketentuan">Ketentuan</a><a href="/aksesibilitas">Aksesibilitas</a></span>
+      <span class="footer-sosial">{studio.social.slice(0, 4).map((s) => <a href={s.url}>{s.name}</a>)}</span>
     </div>
   </div>
 </footer>
