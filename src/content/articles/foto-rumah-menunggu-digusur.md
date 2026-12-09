@@ -2,7 +2,7 @@
 title: "Seri foto tentang rumah-rumah yang menunggu digusur"
 slug: foto-rumah-menunggu-digusur
 deck: "Ruang tamu, dapur, dan benda-benda yang tertinggal, direkam dengan cahaya sore."
-rubrik: karya
+category: Projects + Creatives
 tags: ["Fotografi", "Dokumenter"]
 author: dimas
 date: 2026-12-04T09:00:00+07:00

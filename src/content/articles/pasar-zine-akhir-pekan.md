@@ -2,7 +2,7 @@
 title: "Pasar zine akhir pekan mempertemukan seratus penerbit kecil"
 slug: pasar-zine-akhir-pekan
 deck: "Jadwal, lokasi, dan meja-meja yang layak didatangi."
-rubrik: skena
+category: Culture + Lifestyle
 tags: ["Acara", "Zine"]
 author: nadia
 series: kota-ke-kota

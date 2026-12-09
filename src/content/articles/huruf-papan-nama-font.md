@@ -2,7 +2,7 @@
 title: "Huruf-huruf dari papan nama toko lama dijadikan keluarga font"
 slug: huruf-papan-nama-font
 deck: "Seorang desainer huruf memotret ratusan papan nama, lalu menggambarnya ulang."
-rubrik: karya
+category: Projects + Creatives
 tags: ["Tipografi", "Poster"]
 author: bima
 series: talenta-baru

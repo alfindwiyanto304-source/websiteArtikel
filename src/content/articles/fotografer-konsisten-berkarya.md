@@ -2,7 +2,7 @@
 title: "Apa yang membuat seorang fotografer bisa konsisten berkarya?"
 slug: fotografer-konsisten-berkarya
 deck: "Fotografer"
-rubrik: bekal
+category: Advice + Resources
 tags: ["Fotografi", "Karier"]
 author: raka
 date: 2026-11-29T10:00:00+07:00

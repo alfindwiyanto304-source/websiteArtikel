@@ -1,0 +1,20 @@
+---
+/** Satu category: semua artikelnya, terbaru dulu, 12 per halaman. Halaman 1 di /category/slug, berikutnya /category/slug/2. */
+import type { GetStaticPaths } from 'astro';
+import Arsip from '../../../components/Arsip.astro';
+import { getArticles, getCategories, PER_HALAMAN } from '../../../lib/content';
+import { categoryUrl } from '../../../lib/url';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const [categories, artikel] = await Promise.all([getCategories(), getArticles()]);
+  return categories.flatMap((c) =>
+    paginate(
+      artikel.filter((a) => a.category.id === c.id), // getArticles() sudah terurut terbaru dulu
+      { params: { slug: c.id }, props: { c }, pageSize: PER_HALAMAN },
+    ),
+  );
+}) satisfies GetStaticPaths;
+
+const { page, c } = Astro.props;
+---
+<Arsip label="Category" title={c.name} intro={c.description} list={page.data} page={page} path={categoryUrl(c.id)} current={{ type: 'category', key: c.id }} />

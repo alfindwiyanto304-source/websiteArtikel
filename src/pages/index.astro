@@ -2,22 +2,17 @@
 import Base from '../layouts/Base.astro';
 import Block from '../components/Block.astro';
 import Card from '../components/Card.astro';
-import Figure from '../components/Figure.astro';
 import ItemDaftar from '../components/ItemDaftar.astro';
 import Rail from '../components/Rail.astro';
-import Tags from '../components/Tags.astro';
 import { NAMA, TAGLINE } from '../config';
-import { getArticles, getKabar } from '../lib/content';
-import { artikelUrl, penulisUrl, rubrikUrl } from '../lib/url';
+import { getArticles, getCategories, getKabar } from '../lib/content';
+import { artikelUrl, categoryUrl, penulisUrl } from '../lib/url';
 
-const [artikel, kabar] = await Promise.all([getArticles(), getKabar()]);
-const byRubrik = (id: string) => artikel.filter((a) => a.rubrik.id === id);
+const [artikel, kabar, categories] = await Promise.all([getArticles(), getKabar(), getCategories()]);
 const [utama] = artikel;
 
-/* Karya: satu besar + dua */
-const karya = byRubrik('karya').filter((a) => a.slug !== utama?.slug && !a.sponsored);
-const besar = karya.at(-2) ?? karya[0];
-const pasangan = [...new Set([karya.at(-1), karya[0]])].filter((a) => a !== undefined && a !== besar);
+/* tiap category: 4 artikel terbaru (artikel sudah terurut terbaru dulu) */
+const perCategory = categories.map((c) => ({ c, list: artikel.filter((a) => a.category.id === c.id).slice(0, 4) }));
 
 const wajib = [...artikel].sort((a, b) => b.readingTime - a.readingTime).slice(0, 6);
 
@@ -63,7 +58,7 @@ const hariIni = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long',
     </Block>
 
     <!-- Terbaru -->
-    <Block title="Terbaru" headingId="h-terbaru" desc="Tulisan terbaru dari semua rubrik." link={{ href: '/arsip', text: 'Lihat semua' }} wrapContent={false}>
+    <Block title="Terbaru" headingId="h-terbaru" desc="Tulisan terbaru dari semua category." link={{ href: '/arsip', text: 'Lihat semua' }} wrapContent={false}>
       <div class="stagger" id="terbaru">{artikel.slice(1, 9).map((a) => <Card article={a} />)}</div>
     </Block>
   </div>
@@ -82,50 +77,13 @@ const hariIni = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long',
   </div>
 
   <div class="wrap">
-    <Block id="karya" title="Karya" headingId="h-karya" style="border-top:1px solid var(--garis)" desc="Proyek dan kreator: ilustrasi, desain grafis, fotografi, film, arsitektur." link={{ href: rubrikUrl('karya'), text: 'Semua Karya' }} wrapContent={false}>
-      <div id="karya-isi">
-        {besar && (
-          <div class="feature-row">
-            <a href={artikelUrl(besar.slug)} tabindex="-1" aria-hidden="true"><Figure src={besar.cover.src} ratio="4/3" /></a>
-            <div class="txt">
-              <div class="meta">{besar.tanggal}</div>
-              <a href={artikelUrl(besar.slug)}><h3>{besar.title}</h3></a>
-              <p class="meta" style="font-size:15px">{besar.deck}</p>
-              <Tags tags={besar.tags} />
-            </div>
-          </div>
-        )}
-        <div class="pair">{pasangan.map((a) => a && <Card article={a} />)}</div>
-      </div>
-    </Block>
-
-    <Block id="sudut" title="Sudut Pandang" headingId="h-sudut" desc="Esai, opini, dan wawancara panjang tentang arah industri kreatif." link={{ href: rubrikUrl('sudut'), text: 'Semua Sudut Pandang' }} wrapContent={false}>
-      <div id="sudut-isi">
-        <ol class="opini">{byRubrik('sudut').map((a) => (
-          <li><a href={artikelUrl(a.slug)}>
-            <div><div class="who">{a.jenis ?? 'Tulisan'} · {a.author.name} · {a.readingTime} menit baca</div><h3>{a.title}</h3></div>
-            <Figure src={a.cover.src} ratio="4/3" />
-          </a></li>
-        ))}</ol>
-      </div>
-    </Block>
-
-    <Block id="bekal" title="Bekal" headingId="h-bekal" desc="Pertanyaan karier, dijawab oleh orang-orang yang sudah melewatinya." link={{ href: rubrikUrl('bekal'), text: 'Semua Bekal' }} wrapContent={false}>
-      <div id="bekal-isi">
-        <div class="bekal">{byRubrik('bekal').map((a) => (
-          <a href={artikelUrl(a.slug)}>
-            <q>{a.tanya}</q>
-            <div><div class="label">{a.title}</div><div class="meta">{a.deck}</div></div>
-          </a>
-        ))}</div>
-      </div>
-    </Block>
-
-    <Block id="skena" title="Skena" headingId="h-skena" desc="Acara, komunitas, ruang, dan budaya di sekitar dunia kreatif." link={{ href: rubrikUrl('skena'), text: 'Semua Skena' }} wrapContent={false}>
-      <div id="skena-isi">
-        <div class="trio">{byRubrik('skena').map((a) => <Card article={a} ratio="4/5" deck={false} />)}</div>
-      </div>
-    </Block>
+    {perCategory.map(({ c, list }, i) => (
+      <Block id={c.id} title={c.name} headingId={`h-${c.id}`} desc={c.description} link={{ href: categoryUrl(c.id), text: 'See All' }} style={i === 0 ? 'border-top:1px solid var(--garis)' : undefined} wrapContent={false}>
+        <div class="category">
+          <div class="cat-grid">{list.map((a) => <Card article={a} ratio="4/3" />)}</div>
+        </div>
+      </Block>
+    ))}
 
     <Block title="Wajib baca" headingId="h-wajib" desc="Tulisan panjang pilihan redaksi." wrapContent={false}>
       <ol class="wajib" id="wajib">{wajib.map((a) => <ItemDaftar article={a} />)}</ol>

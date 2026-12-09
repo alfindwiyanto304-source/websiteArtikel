@@ -2,7 +2,7 @@
 title: "Film animasi pendek yang dibuat dari ribuan potongan kertas"
 slug: film-animasi-potongan-kertas
 deck: "Konten ini dibuat bersama mitra. Proses produksinya memakan waktu delapan bulan."
-rubrik: karya
+category: Projects + Creatives
 tags: ["Animasi"]
 author: bima
 date: 2026-12-02T10:00:00+07:00

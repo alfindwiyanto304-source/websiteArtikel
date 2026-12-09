@@ -16,6 +16,6 @@ export const GET: APIRoute = async (context) =>
       description: a.tanya ? `“${a.tanya}” — ${a.deck}` : a.deck,
       link: artikelUrl(a.slug),
       pubDate: a.date,
-      categories: [a.rubrik.name, ...a.tags],
+      categories: [a.category.name, ...a.tags],
     })),
   });

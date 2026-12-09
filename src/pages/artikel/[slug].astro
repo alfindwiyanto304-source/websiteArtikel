@@ -9,16 +9,16 @@ import Tags from '../../components/Tags.astro';
 import { NAMA } from '../../config';
 import { newsArticle } from '../../lib/jsonld';
 import { getArticles, type Article } from '../../lib/content';
-import { artikelUrl, penulisUrl, rubrikUrl, seriUrl, topikUrl } from '../../lib/url';
+import { artikelUrl, penulisUrl, categoryUrl, seriUrl, topikUrl } from '../../lib/url';
 
 export async function getStaticPaths() {
   const semua = await getArticles();
   return semua.map((a) => {
-    /* kartu terkait: dari tag yang sama, lalu rubrik yang sama, lalu sisanya */
+    /* kartu terkait: dari tag yang sama, lalu category yang sama, lalu sisanya */
     const lain = semua.filter((x) => x.slug !== a.slug);
     const terkait = [...new Set([
       ...lain.filter((x) => x.tags.some((t) => a.tags.includes(t))),
-      ...lain.filter((x) => x.rubrik.id === a.rubrik.id),
+      ...lain.filter((x) => x.category.id === a.category.id),
       ...lain,
     ])].slice(0, 4);
     return { params: { slug: a.slug }, props: { article: a, terkait } };
@@ -49,7 +49,7 @@ const ld = newsArticle(Astro.site!, a, { url: canonical ?? url, description: des
   imageAlt={a.seo?.ogImage ? undefined : a.cover.alt}
   canonical={canonical}
   noindex={a.seo?.noindex ?? false}
-  crumbs={[{ name: a.rubrik.name, path: rubrikUrl(a.rubrik.id) }, { name: a.title, path: artikelUrl(a.slug) }]}
+  crumbs={[{ name: a.category.name, path: categoryUrl(a.category.id) }, { name: a.title, path: artikelUrl(a.slug) }]}
   jsonLd={[ld]}
 >
   <article id="artikel">
@@ -58,7 +58,7 @@ const ld = newsArticle(Astro.site!, a, { url: canonical ?? url, description: des
         <figure class="art-hero"><Figure src={a.cover.src} ratio="3/2" alt={a.cover.alt ?? ''} /></figure>
 
         <header class="art-head">
-          <a class="label rubrik" href={rubrikUrl(a.rubrik.id)}>{a.rubrik.name}</a>
+          <a class="label cat" href={categoryUrl(a.category.id)}>{a.category.name}</a>
           {a.sponsored && <p class="sponsor-note">Konten Bersponsor</p>}
           <h1 id="judul-artikel">{a.title}</h1>
           <p class="standfirst">{standfirst}</p>

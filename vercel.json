@@ -1,5 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/rubrik/karya", "destination": "/category/projects-creatives", "permanent": true },
+    { "source": "/rubrik/sudut", "destination": "/category/insights-opinion", "permanent": true },
+    { "source": "/rubrik/bekal", "destination": "/category/advice-resources", "permanent": true },
+    { "source": "/rubrik/skena", "destination": "/category/culture-lifestyle", "permanent": true }
+  ]
 }

@@ -2,7 +2,7 @@
 title: "Seorang ilustrator menggambar ulang pasar tradisional sebagai arsip visual kota"
 slug: ilustrator-arsip-visual-pasar-tradisional
 deck: "Selama dua tahun, ia mencatat lapak, pedagang, dan bunyi pasar dalam buku sketsa yang kini terbit sebagai buku."
-rubrik: karya
+category: Projects + Creatives
 tags: ["Ilustrasi", "Buku"]
 author: nadia
 series: obrolan-studio

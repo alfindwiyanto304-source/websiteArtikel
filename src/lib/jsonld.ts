@@ -56,7 +56,7 @@ export function newsArticle(site: URL, a: Article, opts: { url: string; descript
     image: [abs(opts.image, site)],
     datePublished: a.date.toISOString(),
     inLanguage: 'id-ID',
-    articleSection: a.rubrik.name,
+    articleSection: a.category.name,
     keywords: keywords.join(', '),
     author: { '@type': 'Person', name: a.author.name, url: abs(penulisUrl(a.author.id), site) },
     publisher: { '@id': orgId(site) },

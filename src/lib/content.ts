@@ -27,7 +27,7 @@ async function keJpg(file: ImageMetadata | undefined) {
 const byOrder = <D extends { order: number }>(list: { id: string; data: D }[]): (D & { id: string })[] =>
   list.map((e) => ({ ...e.data, id: e.id })).sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
 
-export const getRubrik = async () => byOrder(await getCollection('rubrik'));
+export const getCategories = async () => byOrder(await getCollection('category'));
 export const getSeries = async () => byOrder(await getCollection('series'));
 export const getKabar = async () => byOrder(await getCollection('kabar'));
 export const getKontak = async () => byOrder(await getCollection('kontak'));
@@ -48,9 +48,9 @@ const tanggal = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long'
 
 /** Semua artikel, terbaru lebih dulu. Penulis/seri yang salah ketik menggagalkan build. */
 export async function getArticles() {
-  const [entries, rubrik, series, authors] = await Promise.all([
+  const [entries, categories, series, authors] = await Promise.all([
     getCollection('articles'),
-    getRubrik(),
+    getCategories(),
     getSeries(),
     getAuthors(),
   ]);
@@ -63,8 +63,8 @@ export async function getArticles() {
       if (!author) throw new Error(`${file}: penulis "${d.author}" tidak ada di src/data/authors/`);
       const seri = d.series ? series.find((s) => s.id === d.series) : undefined;
       if (d.series && !seri) throw new Error(`${file}: seri "${d.series}" tidak ada di src/data/series/`);
-      const kategori = rubrik.find((r) => r.id === d.rubrik);
-      if (!kategori) throw new Error(`${file}: rubrik "${d.rubrik}" tidak ada di src/data/rubrik.json`);
+      const category = categories.find((c) => c.name === d.category);
+      if (!category) throw new Error(`${file}: category "${d.category}" tidak ada di src/data/category.json`);
 
       return {
         ...d,
@@ -74,7 +74,7 @@ export async function getArticles() {
         ogImage: await keJpg(d.seo?.ogImage ?? d.cover.upload),
         author,
         series: seri,
-        rubrik: kategori,
+        category,
         tanggal: tanggal.format(d.date),
         cover: await resolvePicture(d.cover),
         gallery: await Promise.all(d.gallery.map(resolvePicture)),
@@ -84,5 +84,8 @@ export async function getArticles() {
 
   return list.sort((a, b) => b.date.getTime() - a.date.getTime() || a.slug.localeCompare(b.slug));
 }
+
+/** Jumlah artikel per halaman di halaman category. */
+export const PER_HALAMAN = 12;
 
 export type Article = Awaited<ReturnType<typeof getArticles>>[number];

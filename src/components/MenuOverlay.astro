@@ -1,17 +1,17 @@
 ---
 import Logo from './Logo.astro';
 import { NAMA } from '../config';
-import { getAuthors, getRubrik, getSeries, getStudio } from '../lib/content';
-import { penulisUrl, rubrikUrl, seriUrl } from '../lib/url';
-const [rubrik, series, authors, studio] = await Promise.all([getRubrik(), getSeries(), getAuthors(), getStudio()]);
+import { getAuthors, getCategories, getSeries, getStudio } from '../lib/content';
+import { categoryUrl, penulisUrl, seriUrl } from '../lib/url';
+const [categories, series, authors, studio] = await Promise.all([getCategories(), getSeries(), getAuthors(), getStudio()]);
 ---
 
 <div class="overlay menu-overlay" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="wrap">
     <div class="overlay-head"><Logo /><button type="button" data-close>Tutup</button></div>
     <div class="menu-grid">
-      <div class="menu-rubrik"><h3 class="label">Rubrik</h3><ul>
-        {rubrik.map((r) => <li><a href={rubrikUrl(r.id)}>{r.name}</a><span>{r.description}</span></li>)}
+      <div class="menu-category"><h3 class="label">Category</h3><ul>
+        {categories.map((c) => <li><a href={categoryUrl(c.id)}>{c.name}</a><span>{c.description}</span></li>)}
       </ul></div>
       <div class="menu-list"><h3 class="label">{NAMA}</h3><ul>
         <li><a href="/tentang">Tentang kami</a></li><li><a href="/kontak">Kontak</a></li>

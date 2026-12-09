@@ -40,14 +40,14 @@ Di Vercel, admin **belum aktif** sampai mode github disiapkan (lihat di bawah).
 | Seri | Rangkaian tulisan | `src/data/series/*.json` |
 | Kabar singkat, Kontak, Alamat studio | Data situs | `src/data/kabar.json`, `kontak.json`, `studio.json` |
 
-Rubrik dan daftar disiplin tidak bisa diubah dari admin (rubrik terikat dengan tata letak beranda).
+Daftar **category** dan disiplin tidak diubah dari admin, tetapi dari file (lihat bagian *Category*).
 
 ## Menulis artikel baru
 
 1. Admin → **Artikel** → **Add**.
 2. Isi **Judul**. Slug terisi otomatis; pendekkan jadi 3–6 kata kunci, huruf kecil, tanpa
    "yang", "untuk", "sebagai", "dan", "di". Jangan diubah setelah terbit, karena alamat lama akan mati.
-3. Isi **Pengantar, Rubrik, Penulis, Tag** (tag pertama dipakai di "Lainnya dari"),
+3. Isi **Pengantar, Category, Penulis, Tag** (tag pertama dipakai di "Lainnya dari"),
    **Tanggal terbit** (WIB), **Lama baca**. Seri boleh kosong.
 4. **Foto utama:** *Unggah gambar*, lalu isi **Teks alt**. Isi **Kredit foto** bila perlu.
 5. Tulis **Isi artikel**. Gambar di tengah teks: tombol gambar di toolbar; kolom *Title* gambar
@@ -58,7 +58,7 @@ Rubrik dan daftar disiplin tidak bisa diubah dari admin (rubrik terikat dengan t
 Aturan yang **tidak** dicegah admin tetapi menggagalkan build:
 
 - Foto utama kosong (harus unggahan, atau URL beserta lebar dan tinggi).
-- Rubrik **Bekal** tanpa **Kutipan jawaban**.
+- Nama category di file artikel yang tidak ada di `src/data/category.json` (mis. salah ketik).
 - Menghapus penulis atau seri yang masih dipakai artikel.
 
 Jalankan `npm run build` sebelum push; pesan errornya menyebut file dan kolomnya.
@@ -73,10 +73,47 @@ Catatan:
 - Menyimpan artikel lama merapikan gaya penulisan YAML-nya (tanda kutip, bentuk daftar). Nilainya sama.
 - Tanggal di masa depan **tetap langsung terbit**; belum ada draf atau jadwal terbit.
 - Urutan artikel mengikuti tanggal terbit. Sorotan beranda selalu artikel terbaru.
-- Blok "Karya" di beranda mengambil dua artikel Karya **terlama** dan satu **terbaru**
-  (perilaku dari versi lama; ubah di `src/pages/index.astro` bila ingin lain).
+- **Kutipan jawaban** (`tanya`) opsional untuk semua category. Bila diisi, tampil di depan pengantar
+  (kartu, halaman artikel, RSS); bila kosong, artikel tampil biasa.
+- Beranda menampilkan 4 artikel terbaru dari tiap category.
 - Strip atas menautkan seri `obrolan-studio` dan `talenta-baru`. Jangan hapus keduanya, atau ubah
   tautannya di `src/layouts/Base.astro`.
+
+## Category
+
+Setiap artikel punya **satu** category (wajib). Daftarnya ada di `src/data/category.json`:
+
+| Category (nilai di artikel) | Slug | Halaman |
+|---|---|---|
+| Projects + Creatives | `projects-creatives` | `/category/projects-creatives` |
+| Insights + Opinion | `insights-opinion` | `/category/insights-opinion` |
+| Advice + Resources | `advice-resources` | `/category/advice-resources` |
+| Culture + Lifestyle | `culture-lifestyle` | `/category/culture-lifestyle` |
+
+Yang tersimpan di file artikel adalah **nama** (`category: Advice + Resources`); slug dipakai untuk alamat halaman.
+
+Tempat category tampil, semuanya otomatis dari `category.json`: pilihan di admin, header, menu layar penuh,
+footer, filter di Arsip, sitemap, RSS, dan beranda (satu blok per category berisi 4 artikel terbaru
+dengan tautan "See All").
+
+Halaman `/category/[slug]` memakai tampilan yang sama dengan Arsip, artikel terbaru dulu, **12 per halaman**
+(halaman berikutnya di `/category/[slug]/2`; jumlahnya di `PER_HALAMAN`, `src/lib/content.ts`).
+`<h1>`, title, dan meta description diambil dari `name` dan `description` category.
+
+**Menambah category:** tambahkan satu entri di `category.json` (`id` = slug huruf kecil tanpa spasi, `name`,
+`description`, `order`). Pilihan di admin, menu, beranda, dan sitemap ikut sendiri. Schema
+(`src/content.config.ts`) dan admin (`keystatic.config.ts`) membaca file yang sama, jadi tidak ada kode yang perlu diubah.
+
+**Mengganti nama:** ubah `name` di `category.json`, lalu ganti baris `category:` di **semua** artikel
+yang memakainya (nilai yang tersimpan adalah nama). Build gagal dan menyebut artikel yang tertinggal.
+
+**Mengganti slug (`id`)** mengubah alamat halaman; tambahkan pengalihan di `vercel.json`.
+
+**Menghapus:** pindahkan dulu semua artikelnya ke category lain.
+
+**Tautan lama `/rubrik/...`** dialihkan permanen ke `/category/...` lewat `vercel.json`
+(`karya` → projects-creatives, `sudut` → insights-opinion, `bekal` → advice-resources,
+`skena` → culture-lifestyle). Pengalihan hanya berlaku di Vercel, bukan di `npm run dev` atau `npm run preview`.
 
 ## Kolom SEO
 
@@ -85,7 +122,7 @@ Semua opsional. Grup **SEO** ada di bagian bawah panel artikel.
 | Kolom | Fungsi | Kalau kosong |
 |---|---|---|
 | Judul SEO | Judul tab dan hasil pencarian, dipakai persis seperti ditulis (tanpa " — Nama Media"). Diperingatkan di atas 60 karakter. | Judul artikel + " — Nama Media" |
-| Meta description | Cuplikan di hasil pencarian dan saat dibagikan. Diperingatkan di atas 155 karakter. | Pengantar (Bekal: kutipan + peran) |
+| Meta description | Cuplikan di hasil pencarian dan saat dibagikan. Diperingatkan di atas 155 karakter. | Pengantar (bila ada Kutipan jawaban: kutipan + pengantar) |
 | Gambar Open Graph | Gambar saat tautan dibagikan. Ideal 1200×630. | Foto utama |
 | Kata kunci utama | Masuk ke data terstruktur (`keywords`) bersama tag. Tidak tampil di halaman. | Hanya tag |
 | Canonical URL | Alamat asli bila tulisan ini salinan dari situs lain. | Alamat artikel ini |
@@ -151,7 +188,7 @@ src/
   config.ts             Nama media, tagline, deskripsi, gambar berbagi
   content.config.ts     Aturan isian (schema Zod); harus sejalan dengan keystatic.config.ts
   content/articles/     Satu file .md per artikel (nama file = slug)
-  data/                 authors/, series/, rubrik, kabar, kontak, studio, disiplin
+  data/                 authors/, series/, category, kabar, kontak, studio, disiplin
   assets/               Gambar (unggahan admin masuk ke assets/articles/ dan assets/authors/)
   keystatic/            Kolom kustom admin (tanggal WIB, penghitung karakter)
   layouts/Base.astro    <head>, meta SEO, strip atas, header, menu, cari, footer
@@ -170,7 +207,7 @@ Admin menulis file seperti ini. Bisa juga dibuat atau diubah manual.
 ---
 title: Mural di kampung pesisir yang digambar bersama nelayan
 deck: Pengantar satu atau dua kalimat.
-rubrik: karya                # karya | sudut | bekal | skena
+category: Projects + Creatives   # nama persis seperti di src/data/category.json
 author: dimas                # nama file di src/data/authors/
 series: kota-ke-kota         # opsional, nama file di src/data/series/
 tags:

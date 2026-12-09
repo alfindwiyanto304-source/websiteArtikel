@@ -1,37 +1,50 @@
 ---
-/** Isi halaman arsip, rubrik, topik, dan seri. */
+/** Isi halaman arsip, category, topik, dan seri. */
 import Base from '../layouts/Base.astro';
 import Card from './Card.astro';
 import PageHead from './PageHead.astro';
 import Tags from './Tags.astro';
 import { NAMA } from '../config';
-import { getArticles, getRubrik, type Article } from '../lib/content';
-import { rubrikUrl } from '../lib/url';
+import { getArticles, getCategories, type Article } from '../lib/content';
+import { categoryUrl } from '../lib/url';
 
 interface Props {
   label: string;
   title: string;
   intro: string;
   list: Article[];
-  current?: { type: 'semua' | 'rubrik' | 'topik' | 'seri'; key?: string };
+  current?: { type: 'semua' | 'category' | 'topik' | 'seri'; key?: string };
+  /** Alamat halaman pertama (untuk breadcrumb) bila daftar dipecah per halaman. */
+  path?: string;
+  /** Pagination bawaan Astro; daftar `list` hanya berisi satu halaman. */
+  page?: { currentPage: number; lastPage: number; total: number; url: { prev: string | undefined; next: string | undefined } };
 }
-const { label, title, intro, list, current = { type: 'semua' } } = Astro.props;
-const [rubrik, semua] = await Promise.all([getRubrik(), getArticles()]);
+const { label, title, intro, list, current = { type: 'semua' }, path, page } = Astro.props;
+const [categories, semua] = await Promise.all([getCategories(), getArticles()]);
 const tags = [...new Set(semua.flatMap((a) => a.tags))].sort();
-const sendiri = Astro.url.pathname.replace(/(?<=.)\/$/, '');
+const sendiri = path ?? Astro.url.pathname.replace(/(?<=.)\/$/, '');
+const hal = page && page.lastPage > 1 ? page : undefined;
+const judul = hal && hal.currentPage > 1 ? `${title} — Halaman ${hal.currentPage}` : title;
 const crumbs = [{ name: 'Arsip', path: '/arsip' }, ...(current.type === 'semua' ? [] : [{ name: title, path: sendiri }])];
 ---
-<Base page="arsip" title={`${title} — ${NAMA}`} description={intro} crumbs={crumbs}>
+<Base page="arsip" title={`${judul} — ${NAMA}`} description={intro} crumbs={crumbs}>
   <div id="isi">
     <div class="wrap">
       <PageHead label={label} title={title} intro={intro} />
       <nav class="filter" aria-label="Saring arsip">
         <a href="/arsip" aria-current={current.type === 'semua' ? 'page' : undefined}>Semua</a>
-        {rubrik.map((r) => <a href={rubrikUrl(r.id)} aria-current={current.type === 'rubrik' && current.key === r.id ? 'page' : undefined}>{r.name}</a>)}
+        {categories.map((c) => <a href={categoryUrl(c.id)} aria-current={current.type === 'category' && current.key === c.id ? 'page' : undefined}>{c.name}</a>)}
       </nav>
       <Tags tags={tags} class="filter-tags" current={current.type === 'topik' ? current.key : undefined} />
-      <p class="meta" style="margin:0 0 32px">{list.length} tulisan</p>
+      <p class="meta" style="margin:0 0 32px">{page?.total ?? list.length} tulisan</p>
       {list.length ? <div class="stagger">{list.map((a) => <Card article={a} />)}</div> : <p>Belum ada tulisan di sini.</p>}
+      {hal && (
+        <nav class="pager" aria-label="Halaman">
+          {hal.url.prev ? <a href={hal.url.prev} rel="prev">← Sebelumnya</a> : <span></span>}
+          <span class="meta">Halaman {hal.currentPage} dari {hal.lastPage}</span>
+          {hal.url.next ? <a href={hal.url.next} rel="next">Berikutnya →</a> : <span></span>}
+        </nav>
+      )}
     </div>
   </div>
 </Base>

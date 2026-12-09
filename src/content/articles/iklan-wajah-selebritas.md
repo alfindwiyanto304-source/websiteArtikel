@@ -2,7 +2,7 @@
 title: "Apakah kampanye iklan masih butuh wajah selebritas?"
 slug: iklan-wajah-selebritas
 deck: "Tiga creative director bicara soal arah iklan lokal."
-rubrik: sudut
+category: Insights + Opinion
 tags: ["Periklanan"]
 author: laras
 jenis: Wawancara

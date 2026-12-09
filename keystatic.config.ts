@@ -4,7 +4,7 @@
  */
 import { collection, config, fields, singleton } from '@keystatic/core';
 import { NAMA } from './src/config';
-import rubrik from './src/data/rubrik.json';
+import category from './src/data/category.json';
 import { tanggalWib, teksBerbatas } from './src/keystatic/fields';
 
 /* "local" di komputer; "github" bila diatur lewat environment variable. */
@@ -45,7 +45,7 @@ export default config({
       slugField: 'title',
       format: { contentField: 'body' },
       entryLayout: 'content',
-      columns: ['title', 'rubrik'],
+      columns: ['title', 'category'],
       schema: {
         title: fields.slug({
           name: { label: 'Judul', validation: { isRequired: true } },
@@ -57,11 +57,12 @@ export default config({
         }),
         // kolom lama di file contoh; slug sebenarnya diambil dari nama file
         slug: fields.ignored(),
-        deck: teksWajib('Pengantar', { multiline: true, description: 'Untuk rubrik Bekal: peran penjawab, mis. "Art director".' }),
-        rubrik: fields.select({
-          label: 'Rubrik',
-          options: rubrik.map((r) => ({ label: r.name, value: r.id })),
-          defaultValue: 'karya',
+        deck: teksWajib('Pengantar', { multiline: true, description: 'Satu atau dua kalimat. Bila ada kutipan jawaban, isi dengan peran penjawab, mis. "Art director".' }),
+        category: fields.select({
+          label: 'Category',
+          description: 'Wajib. Nilai yang tersimpan adalah nama category; daftarnya di src/data/category.json.',
+          options: category.map((c) => ({ label: c.name, value: c.name })),
+          defaultValue: category[0]!.name,
         }),
         author: fields.relationship({ label: 'Penulis', collection: 'authors', ...wajib }),
         series: fields.relationship({ label: 'Seri (opsional)', collection: 'series' }),
@@ -70,8 +71,12 @@ export default config({
           itemLabel: (p) => p.value || 'Tag baru',
           validation: { length: { min: 1 } },
         }),
-        jenis: fields.text({ label: 'Jenis tulisan (opsional)', description: 'Rubrik Sudut Pandang, mis. "Esai" atau "Wawancara".' }),
-        tanya: fields.text({ label: 'Kutipan jawaban', description: 'Wajib untuk rubrik Bekal.', multiline: true }),
+        jenis: fields.text({ label: 'Jenis tulisan (opsional)', description: 'Mis. "Esai" atau "Wawancara". Belum ditampilkan di situs.' }),
+        tanya: fields.text({
+          label: 'Kutipan jawaban (opsional)',
+          description: 'Untuk artikel tanya-jawab. Bila diisi, tampil di depan pengantar. Kosongkan bila tidak perlu.',
+          multiline: true,
+        }),
         date: tanggalWib({ label: 'Tanggal terbit' }),
         readingTime: fields.integer({ label: 'Lama baca (menit)', validation: { isRequired: true, min: 1 } }),
         sponsored: fields.checkbox({ label: 'Konten bersponsor' }),

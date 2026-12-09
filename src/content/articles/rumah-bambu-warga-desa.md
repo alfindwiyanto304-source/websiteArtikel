@@ -2,7 +2,7 @@
 title: "Rumah bambu yang dirancang bersama warga desanya"
 slug: rumah-bambu-warga-desa
 deck: "Proses desain partisipatif yang memakan waktu setahun penuh."
-rubrik: karya
+category: Projects + Creatives
 tags: ["Arsitektur"]
 author: raka
 series: obrolan-studio

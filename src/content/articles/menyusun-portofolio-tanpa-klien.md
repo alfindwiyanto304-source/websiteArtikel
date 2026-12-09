@@ -2,7 +2,7 @@
 title: "Bagaimana menyusun portofolio pertama tanpa pengalaman klien?"
 slug: menyusun-portofolio-tanpa-klien
 deck: "Art director"
-rubrik: bekal
+category: Advice + Resources
 tags: ["Karier"]
 author: laras
 date: 2026-12-03T10:00:00+07:00

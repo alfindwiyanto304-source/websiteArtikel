@@ -2,7 +2,7 @@
 title: "Kedai kopi yang berubah jadi galeri setiap Jumat malam"
 slug: kedai-kopi-jadi-galeri
 deck: "Ruang ngopi yang tiap minggu menggantung karya baru."
-rubrik: skena
+category: Culture + Lifestyle
 tags: ["Kuliner", "Ruang"]
 author: dimas
 series: kota-ke-kota

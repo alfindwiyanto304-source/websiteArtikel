@@ -2,7 +2,7 @@
 title: "Sampul album lokal terbaik tahun ini, pilihan redaksi"
 slug: sampul-album-lokal-terbaik
 deck: "Dari kolase tangan sampai tipografi eksperimental."
-rubrik: skena
+category: Culture + Lifestyle
 tags: ["Musik", "Sampul Album"]
 author: dimas
 series: kilas-balik

@@ -2,7 +2,7 @@
 title: "Identitas yang berubah setiap hari untuk sebuah festival film independen"
 slug: identitas-dinamis-festival-film
 deck: "Studio di balik proyek ini menjelaskan sistem logo yang tumbuh mengikuti jadwal pemutaran."
-rubrik: karya
+category: Projects + Creatives
 tags: ["Desain Grafis", "Branding"]
 author: bima
 date: 2026-12-05T09:00:00+07:00

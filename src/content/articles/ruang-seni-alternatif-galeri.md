@@ -2,7 +2,7 @@
 title: "Ruang seni alternatif dan masa depan galeri kecil"
 slug: ruang-seni-alternatif-galeri
 deck: "Bagaimana kolektif bertahan tanpa dana besar."
-rubrik: sudut
+category: Insights + Opinion
 tags: ["Seni", "Ruang"]
 author: sekar
 jenis: Esai

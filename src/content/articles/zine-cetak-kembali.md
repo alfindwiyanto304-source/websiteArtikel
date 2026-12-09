@@ -2,7 +2,7 @@
 title: "Kenapa zine cetak justru kembali di tengah banjir konten digital?"
 slug: zine-cetak-kembali
 deck: "Tentang kerinduan pada benda yang bisa dipegang, dipinjamkan, dan disimpan."
-rubrik: sudut
+category: Insights + Opinion
 tags: ["Publikasi", "Zine"]
 author: laras
 series: tamu

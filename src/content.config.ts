@@ -1,10 +1,12 @@
 import { defineCollection, type SchemaContext } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import category from './data/category.json';
 
 /* Kolom di sini harus sejalan dengan keystatic.config.ts. */
 
-const RUBRIK_ID = ['karya', 'sudut', 'bekal', 'skena'] as const;
+/* Nama category = nilai yang tersimpan di artikel; sumbernya src/data/category.json. */
+const NAMA_CATEGORY = category.map((c) => c.name) as [string, ...string[]];
 
 /** File yang diunggah (`upload`) atau URL luar (`src` + lebar & tinggi). */
 const gambar = (image: SchemaContext['image']) =>
@@ -35,7 +37,7 @@ const articles = defineCollection({
         title: z.string().min(1),
         slug: z.string().optional(),
         deck: z.string().min(1),
-        rubrik: z.enum(RUBRIK_ID),
+        category: z.enum(NAMA_CATEGORY),
         tags: z.array(z.string().min(1)).min(1),
         author: z.string(),
         series: z.string().nullish(),
@@ -58,18 +60,14 @@ const articles = defineCollection({
             noindex: z.boolean().default(false),
           })
           .optional(),
-      })
-      .refine((a) => a.rubrik !== 'bekal' || !!a.tanya, {
-        message: 'Artikel rubrik Bekal wajib punya "tanya" (Kutipan jawaban)',
-        path: ['tanya'],
       }),
 });
 
 const order = z.number().int().default(100);
 
-const rubrik = defineCollection({
-  loader: file('./src/data/rubrik.json'),
-  schema: z.strictObject({ id: z.enum(RUBRIK_ID), order, name: z.string(), description: z.string() }),
+const categories = defineCollection({
+  loader: file('./src/data/category.json'),
+  schema: z.strictObject({ id: z.string(), order, name: z.string(), description: z.string() }),
 });
 
 const series = defineCollection({
@@ -123,4 +121,4 @@ const disiplin = defineCollection({
   schema: z.strictObject({ id: z.string(), order, name: z.string() }),
 });
 
-export const collections = { articles, rubrik, series, authors, kabar, kontak, studio, disiplin };
+export const collections = { articles, category: categories, series, authors, kabar, kontak, studio, disiplin };

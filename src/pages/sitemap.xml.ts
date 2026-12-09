@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
-import { getArticles, getAuthors, getRubrik, getSeries, type Article } from '../lib/content';
-import { artikelUrl, penulisUrl, rubrikUrl, seriUrl, topikUrl } from '../lib/url';
+import { getArticles, getAuthors, getCategories, getSeries, PER_HALAMAN, type Article } from '../lib/content';
+import { artikelUrl, penulisUrl, categoryUrl, seriUrl, topikUrl } from '../lib/url';
 
 /* halaman statis (tanpa [parameter]) didaftar otomatis dari folder ini */
 const statis = Object.keys(import.meta.glob('./**/*.astro'))
@@ -12,10 +12,13 @@ const masukSitemap = (site: URL) => (a: Article) =>
   !a.seo?.noindex && (!a.seo?.canonical || a.seo.canonical === new URL(artikelUrl(a.slug), site).href);
 
 export const GET: APIRoute = async ({ site }) => {
-  const [artikel, rubrik, series, authors] = await Promise.all([getArticles(), getRubrik(), getSeries(), getAuthors()]);
+  const [artikel, categories, series, authors] = await Promise.all([getArticles(), getCategories(), getSeries(), getAuthors()]);
   const paths = new Set([
     ...statis,
-    ...rubrik.map((r) => rubrikUrl(r.id)),
+    ...categories.flatMap((c) => {
+      const n = Math.ceil(artikel.filter((a) => a.category.id === c.id).length / PER_HALAMAN);
+      return [categoryUrl(c.id), ...Array.from({ length: Math.max(n - 1, 0) }, (_, i) => `${categoryUrl(c.id)}/${i + 2}`)];
+    }),
     ...series.map((s) => seriUrl(s.id)),
     ...authors.map((a) => penulisUrl(a.id)),
     ...artikel.flatMap((a) => a.tags.map(topikUrl)),

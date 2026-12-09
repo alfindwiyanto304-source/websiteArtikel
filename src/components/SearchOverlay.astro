@@ -7,8 +7,8 @@ const index = (await getArticles()).map((a) => ({
   url: artikelUrl(a.slug),
   title: a.title,
   img: a.cover.src,
-  meta: `${a.rubrik.name} · ${a.readingTime} menit baca`,
-  text: [a.title, a.deck, a.tags.join(' '), a.rubrik.name, a.author.name].join(' ').toLowerCase(),
+  meta: `${a.category.name} · ${a.readingTime} menit baca`,
+  text: [a.title, a.deck, a.tags.join(' '), a.category.name, a.author.name].join(' ').toLowerCase(),
 }));
 const json = JSON.stringify(index).replace(/</g, '\\u003c');
 ---

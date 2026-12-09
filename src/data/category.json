@@ -1,26 +1,26 @@
 [
   {
-    "id": "karya",
+    "id": "projects-creatives",
     "order": 1,
-    "name": "Karya",
+    "name": "Projects + Creatives",
     "description": "Proyek dan kreator: ilustrasi, desain grafis, fotografi, film, arsitektur."
   },
   {
-    "id": "sudut",
+    "id": "insights-opinion",
     "order": 2,
-    "name": "Sudut Pandang",
+    "name": "Insights + Opinion",
     "description": "Esai, opini, dan wawancara panjang tentang arah industri kreatif."
   },
   {
-    "id": "bekal",
+    "id": "advice-resources",
     "order": 3,
-    "name": "Bekal",
-    "description": "Tanya-jawab karier dan sumber daya untuk pekerja kreatif."
+    "name": "Advice + Resources",
+    "description": "Tanya-jawab karier, panduan, dan sumber daya untuk pekerja kreatif."
   },
   {
-    "id": "skena",
+    "id": "culture-lifestyle",
     "order": 4,
-    "name": "Skena",
+    "name": "Culture + Lifestyle",
     "description": "Acara, komunitas, ruang, dan budaya di sekitar dunia kreatif."
   }
 ]

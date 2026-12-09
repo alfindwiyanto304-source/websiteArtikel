@@ -2,7 +2,7 @@
 title: "Bagaimana menentukan tarif freelance pertama?"
 slug: tarif-freelance-pertama
 deck: "Desainer lepas"
-rubrik: bekal
+category: Advice + Resources
 tags: ["Freelance", "Karier"]
 author: sekar
 date: 2026-12-01T10:00:00+07:00

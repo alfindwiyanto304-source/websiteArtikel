@@ -20,7 +20,7 @@ Perintah: `npm run dev` (admin di http://127.0.0.1:4321/keystatic), `npm run bui
 ## Struktur
 ```
 src/content/articles/   Artikel (.md, nama file = slug)
-src/data/               authors/ dan series/ (satu JSON per entri), rubrik, kabar, kontak, studio, disiplin
+src/data/               authors/ dan series/ (satu JSON per entri), category, kabar, kontak, studio, disiplin
 src/content.config.ts   Schema Zod semua isi
 keystatic.config.ts     Kolom admin
 src/keystatic/          Kolom kustom admin (tanggal WIB, penghitung karakter)
@@ -44,6 +44,9 @@ src/styles/global.css   Semua gaya
 - Markdown memakai prosesor Sätteri bawaan; penataan badan artikel ada di `ArticleBody.astro`.
 - Slug artikel: huruf kecil, 3–6 kata, kata kunci utama, tanpa "yang", "untuk", "sebagai", "dan", "di".
 - Cara menulis artikel dan arti kolom SEO ada di README.md.
+- **Category** (dulu "rubrik"): daftar hanya di `src/data/category.json`; admin, schema, menu, beranda, dan sitemap membacanya.
+  Nilai yang tersimpan di artikel = **nama** (`category: Advice + Resources`), alamat halaman = slug (`/category/advice-resources`).
+  Tautan lama `/rubrik/...` dialihkan permanen lewat `vercel.json`. `tanya` (kutipan jawaban) opsional untuk semua category.
 
 ## Arah desain (sudah disetujui pengguna; jangan diubah tanpa diminta)
 - **Editorial dan tenang.** Ruang kosong lega, gambar jadi pusat perhatian, tanpa bingkai,
@@ -54,16 +57,16 @@ src/styles/global.css   Semua gaya
   satu aksen merah bata `#C8401E`. Tidak ada warna pastel per kategori.
 - **Tag** berupa teks kecil biasa, bukan chip.
 - **Rail kiri:** setiap section punya kolom label di kiri yang sticky (`.block` + `.rail`).
-- **Tiap rubrik punya layout sendiri** di beranda: Karya (1 besar + 2), Sudut Pandang (daftar teks +
-  gambar kecil), Bekal (kartu kutipan tanya-jawab), Skena (3 kolom potret).
+- **Beranda per Category:** satu blok untuk tiap category (rail kiri + grid 2 kolom berisi 4 artikel terbaru,
+  tautan "See All"), memakai komponen `Card`. Tidak ada lagi tata letak khusus per rubrik; semua category seragam.
 - **Halaman artikel** mengikuti ritme artikel It's Nice That: foto utama dulu, lalu judul, pengantar,
   info 2 kolom (penulis/tanggal/baca/seri + tag), teks 680px rata kiri di kolom 960px yang di tengah,
   kutipan di dalam paragraf, galeri dikumpulkan di akhir, kredit + bagikan, panel "Info lanjut +
   Tentang penulis", lalu "Lainnya dari [tag]". Header menampilkan "Sedang membaca" + garis progres.
-- **Menu layar penuh** gelap (warna tinta) dengan 5 kolom: Rubrik, Nama Media, Seri, Tim redaksi, Ikuti.
+- **Menu layar penuh** gelap (warna tinta) dengan 5 kolom: Category, Nama Media, Seri, Tim redaksi, Ikuti.
 
 ### Yang harus DIHINDARI (pengguna menyebut versi awal "AI slop")
-Garis tebal dan bayangan offset di semua elemen, label huruf kapital mono di mana-mana, nomor rubrik
+Garis tebal dan bayangan offset di semua elemen, label huruf kapital mono di mana-mana, nomor category
 raksasa, pita warna penuh, tekstur halftone sebagai gambar, gradien, emoji, grid padat 3 kolom
 selebar layar. Ikuti bobot huruf ringan dan ruang kosong yang lega.
 
