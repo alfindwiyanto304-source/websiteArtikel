@@ -1,0 +1,16 @@
+---
+/**
+ * Video tanpa suara yang berputar sendiri saat terlihat di layar (diatur src/scripts/motion.ts).
+ * preload="none": file baru diunduh ketika video mendekati layar. Foto utama dipakai sebagai poster.
+ * Taruh di dalam elemen [data-video] bersama <TombolVideo /> untuk tombol jeda/putar.
+ * label = teks alt foto utama; kosong = video dianggap hiasan (mis. di dalam tautan yang sudah berjudul).
+ */
+import type { Video } from '../lib/content';
+
+interface Props { video: Video; poster: string; label?: string }
+const { video, poster, label } = Astro.props;
+---
+<video muted loop playsinline preload="none" poster={poster} data-auto aria-label={label || undefined} aria-hidden={label ? undefined : 'true'}>
+  {video.mp4 && <source src={video.mp4} type="video/mp4" />}
+  {video.webm && <source src={video.webm} type="video/webm" />}
+</video>

@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import KartuRingkas from '../components/KartuRingkas.astro';
+import VideoLatar from '../components/VideoLatar.astro';
+import TombolVideo from '../components/TombolVideo.astro';
 import { NAMA, TAGLINE } from '../config';
 import { getArticles, getCategories, getKabar } from '../lib/content';
 import { artikelUrl, categoryUrl } from '../lib/url';
@@ -24,12 +26,16 @@ const wajib = [...new Set([...artikel.filter((a) => a.wajibBaca), ...terpanjang]
 <Base page="beranda" title={`${NAMA} — ${TAGLINE}`} image={utama?.ogImage ?? utama?.cover.src}>
 
   <!-- Kabar singkat -->
-  <section class="lebar feed" aria-labelledby="h-kabar">
+  <section class="lebar feed" aria-labelledby="h-kabar" data-slider>
     <div class="feed-head">
       <h2 id="h-kabar">Kabar singkat</h2>
+      <div class="slider-nav" hidden>
+        <button type="button" class="slider-btn" data-arah="-1" aria-label="Kabar sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="slider-btn" data-arah="1" aria-label="Kabar berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </div>
-    <ul class="feed-list">
-      {kabar.slice(0, 4).map((k) => (
+    <ul class="feed-list" data-slider-track>
+      {kabar.map((k) => (
         <li><a href={k.url}>
           <span class="feed-img">{k.gambar && <img src={k.gambar} alt="" width="96" height="96" loading="lazy">}</span>
           <span class="feed-txt">
@@ -39,26 +45,34 @@ const wajib = [...new Set([...artikel.filter((a) => a.wajibBaca), ...terpanjang]
         </a></li>
       ))}
     </ul>
+    <div class="slider-dots" role="group" aria-label="Halaman kabar singkat" hidden></div>
   </section>
 
   <!-- Sorotan -->
   {utama && (
     <section class="lebar hero" aria-labelledby="h-sorotan">
+      <div class="hero-bingkai" data-video={utama.video ? '' : undefined}>
       <a href={artikelUrl(utama.slug)} class="hero-link">
-        <span class="hero-img"><img src={utama.cover.src} alt={utama.cover.alt ?? ''} fetchpriority="high"></span>
-        <span class="hero-box">
+        <span class="hero-img" data-parallax data-reveal="fade">
+          {utama.video
+            ? <VideoLatar video={utama.video} poster={utama.cover.src} />
+            : <img src={utama.cover.src} alt={utama.cover.alt ?? ''} fetchpriority="high">}
+        </span>
+        <span class="hero-box" data-reveal>
           <span class="meta"><span class="aksen">Sorotan</span> · {utama.category.name}</span>
           <h1 id="h-sorotan">{utama.title}</h1>
           <span class="hero-deck">{utama.tanya ? `“${utama.tanya}” — ${utama.deck}` : utama.deck}</span>
           <span class="meta">Oleh {utama.author.name} · {utama.tanggal} · {utama.readingTime} menit baca</span>
         </span>
       </a>
+      {utama.video && <TombolVideo />}
+      </div>
     </section>
   )}
 
   <!-- Terbaru -->
   <section class="lebar seksi" aria-labelledby="h-terbaru">
-    <div class="seksi-head">
+    <div class="seksi-head" data-reveal>
       <h2 id="h-terbaru">Terbaru</h2>
       <a href="/arsip" class="tautan">Lihat semua</a>
     </div>
@@ -69,8 +83,8 @@ const wajib = [...new Set([...artikel.filter((a) => a.wajibBaca), ...terpanjang]
   {perCategory.map(({ c, list }) => (
     <section class="band band-category" id={c.id} aria-labelledby={`h-${c.id}`}>
       <div class="lebar">
-        <h2 id={`h-${c.id}`}>{c.name}</h2>
-        <a class="band-link" href={categoryUrl(c.id)}>Lihat semua dari <span>{c.name}</span></a>
+        <h2 id={`h-${c.id}`} data-reveal>{c.name}</h2>
+        <a data-reveal class="band-link" href={categoryUrl(c.id)}>Lihat semua dari <span>{c.name}</span></a>
         <div class="band-panel">{list.map((a) => <KartuRingkas article={a} ratio="1/1" tags={false} />)}</div>
       </div>
     </section>
@@ -79,10 +93,10 @@ const wajib = [...new Set([...artikel.filter((a) => a.wajibBaca), ...terpanjang]
   <!-- Wajib baca -->
   <section class="band band-wajib" aria-labelledby="h-wajib">
     <div class="lebar">
-      <h2 id="h-wajib">Wajib baca</h2>
+      <h2 id="h-wajib" data-reveal>Wajib baca</h2>
       <div class="grid-tiga">
         {wajib.map((a) => (
-          <article class="kartu">
+          <article class="kartu" data-reveal>
             <a href={artikelUrl(a.slug)} tabindex="-1" aria-hidden="true" class="kartu-gambar wajib-alas"><img src={a.cover.src} alt="" loading="lazy" width={a.cover.width} height={a.cover.height}></a>
             <a class="kartu-judul" href={artikelUrl(a.slug)}><h3>{a.title}</h3></a>
             <div class="meta">{a.category.name} · {a.readingTime} menit baca</div>
@@ -95,7 +109,7 @@ const wajib = [...new Set([...artikel.filter((a) => a.wajibBaca), ...terpanjang]
   <!-- Newsletter -->
   <section class="lebar nl-beranda" aria-labelledby="h-nl">
     <h2 id="h-nl" class="sr-only">Newsletter</h2>
-    <form class="nl-form" novalidate>
+    <form class="nl-form" novalidate data-reveal>
       <div class="nl-field">
         <label class="sr-only" for="email">Alamat email</label>
         <input id="email" name="email" type="email" placeholder="Alamat email" autocomplete="email" required>

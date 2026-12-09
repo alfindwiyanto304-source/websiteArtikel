@@ -3,6 +3,8 @@
  * Menata hasil Markdown seperti desain artikel:
  * teks dikelompokkan dalam .art-text (680px), sedangkan gambar yang berdiri sendiri
  * dalam satu paragraf menjadi figure.art-fig (960px). Judul gambar menjadi keterangan.
+ * Paragraf yang hanya berisi tautan ke file .mp4/.webm (boleh dua: MP4 lalu WebM cadangan)
+ * menjadi video dengan tombol kontrol; teks tautan pertama menjadi keterangan.
  */
 const html: string = await Astro.slots.render('default');
 
@@ -18,13 +20,32 @@ function figure(img: string) {
   const clean = attr(bare, 'loading') ? bare : bare.replace(/\s?\/?>$/, ' loading="lazy">');
   const style = w && h ? ` style="aspect-ratio:${w}/${h}"` : '';
   const cap = caption ? `<figcaption class="meta">${caption}</figcaption>` : '';
-  return `<figure class="art-fig"><div class="img"${style}>${clean}</div>${cap}</figure>`;
+  return `<figure class="art-fig" data-reveal><div class="img"${style}>${clean}</div>${cap}</figure>`;
 }
 
-// split() dengan grup tangkap: indeks ganjil = gambar, genap = teks
+function video(p: string) {
+  const tautan = [...p.matchAll(/href="([^"]+)"[^>]*>([^<]*)</g)];
+  const sumber = tautan
+    .map(([, src]) => `<source src="${src}" type="video/${/\.webm(?:[?#]|$)/.test(src!) ? 'webm' : 'mp4'}">`)
+    .join('');
+  const caption = tautan[0]?.[2]?.trim();
+  const cap = caption ? `<figcaption class="meta">${caption}</figcaption>` : '';
+  const label = caption ? ` aria-label="${caption}"` : '';
+  // preload="none": file baru diunduh saat mendekati layar (src/scripts/motion.ts)
+  return `<figure class="art-fig" data-reveal><div class="video-sisip"><video controls playsinline preload="none" data-lazy${label}>${sumber}</video></div>${cap}</figure>`;
+}
+
+const GAMBAR = String.raw`<p>\s*<img\b[^>]*>\s*</p>`;
+const VIDEO = String.raw`<p>\s*(?:<a\s[^>]*href="[^"]+\.(?:mp4|webm)(?:[?#][^"]*)?"[^>]*>[^<]*</a>\s*){1,2}</p>`;
+
+// split() dengan satu grup tangkap: indeks ganjil = gambar/video, genap = teks
 const out = html
-  .split(/<p>\s*(<img\b[^>]*>)\s*<\/p>/)
-  .map((part, i) => (i % 2 ? figure(part) : part.trim() && `<div class="art-text">${part.trim()}</div>`))
+  .split(new RegExp(`(${GAMBAR}|${VIDEO})`))
+  .map((part, i) => {
+    if (!(i % 2)) return part.trim() && `<div class="art-text">${part.trim()}</div>`;
+    const img = part.match(/<img\b[^>]*>/);
+    return img ? figure(img[0]) : video(part);
+  })
   .join('\n');
 ---
 <Fragment set:html={out} />

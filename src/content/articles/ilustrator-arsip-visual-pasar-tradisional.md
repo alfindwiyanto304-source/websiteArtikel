@@ -13,6 +13,9 @@ cover:
   src: https://picsum.photos/seed/media-1/1200/1500
   width: 1200
   height: 1500
+video:
+  mp4Url: /video/contoh/bunga.mp4
+  webmUrl: /video/contoh/bunga.webm
 gallery:
   - src: https://picsum.photos/seed/a1-g1/1200/800
     width: 1200
@@ -53,6 +56,8 @@ Kutipan narasumber cukup ditulis di dalam paragraf, seperti ini: “Saya mulai m
 ![](https://picsum.photos/seed/a1-sisip/1200/800 "Judul karya, tahun. © Nama kreator")
 
 Paragraf berikutnya melanjutkan cerita: proses berkarya, alat yang dipakai, dan keputusan-keputusan yang membentuk hasil akhirnya. Satu atau dua gambar boleh diselipkan di tengah teks bila memang membantu cerita.
+
+[Video contoh: proses di studio. © Nama kreator](/video/contoh/bunga.mp4) [WebM](/video/contoh/bunga.webm)
 
 Paragraf penutup bercerita tentang arah sang kreator selanjutnya, lalu mengajak pembaca melihat karyanya lebih lengkap di galeri di bawah.
 

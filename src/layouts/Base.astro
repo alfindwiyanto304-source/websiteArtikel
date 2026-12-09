@@ -56,6 +56,15 @@ const ld = graph(Astro.site!, await getStudio(), crumbs, jsonLd);
   <meta name="twitter:image" content={ogImage}>
   {imageAlt && <meta name="twitter:image:alt" content={imageAlt}>}
   <script type="application/ld+json" is:inline set:html={ld}></script>
+  <script is:inline>
+    /* animasi muncul hanya bila pengguna tidak memilih "kurangi gerakan"; pengaman bila src/scripts/motion.ts gagal dimuat */
+    (function () {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var h = document.documentElement;
+      h.classList.add('js-motion');
+      setTimeout(function () { if (!h.classList.contains('motion-siap')) h.classList.remove('js-motion'); }, 3000);
+    })();
+  </script>
   <link rel="alternate" type="application/rss+xml" title={NAMA} href="/rss.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,5 +83,8 @@ const ld = graph(Astro.site!, await getStudio(), crumbs, jsonLd);
   <BilahCategory />
 
   <div id="shell-bottom"><Footer /></div>
+  <script>
+    import '../scripts/motion';
+  </script>
 </body>
 </html>
