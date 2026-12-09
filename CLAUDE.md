@@ -24,7 +24,7 @@ src/data/               authors/ dan series/ (satu JSON per entri), category, ka
 src/content.config.ts   Schema Zod semua isi
 keystatic.config.ts     Kolom admin
 src/keystatic/          Kolom kustom admin (tanggal WIB, penghitung karakter)
-src/layouts/Base.astro  head + meta SEO, strip atas, header, menu, cari, footer
+src/layouts/Base.astro  head + meta SEO, header, bilah category mengambang, menu, cari, footer
 src/components/         Komponen
 src/scripts/            JavaScript browser (hanya untuk yang interaktif)
 src/lib/                content.ts (pembaca konten), url.ts, jsonld.ts (schema.org)
@@ -54,11 +54,19 @@ src/styles/global.css   Semua gaya
 - **Huruf:** judul memakai **Instrument Serif** bobot regular; teks dan UI memakai **Inter**.
   Ini sengaja kebalikan dari It's Nice That (mereka sans untuk judul, serif untuk teks).
 - **Warna:** kertas `#F7F5F0`, alas `#ECE7DE`, tinta `#1C1B19`, abu `#6B6760`, garis `#D9D4CA`,
-  satu aksen merah bata `#C8401E`. Tidak ada warna pastel per kategori.
+  satu aksen merah bata `#C8401E`. Khusus beranda ada dua warna pita: lime `#ECFF7E` (blok category)
+  dan oranye muda `#FFD493` (Wajib baca); di atasnya teks abu memakai `#5E5A54`/`#4A4740` agar kontras.
 - **Tag** berupa teks kecil biasa, bukan chip.
-- **Rail kiri:** setiap section punya kolom label di kiri yang sticky (`.block` + `.rail`).
-- **Beranda per Category:** satu blok untuk tiap category (rail kiri + grid 2 kolom berisi 4 artikel terbaru,
-  tautan "See All"), memakai komponen `Card`. Tidak ada lagi tata letak khusus per rubrik; semua category seragam.
+- **Header:** Cari di kiri, logo + tagline (`TAGLINE_HEADER`) di tengah, Menu di kanan; mengecil saat digulir.
+  Strip atas sudah dihapus.
+- **Bilah mengambang** (`BilahCategory.astro`): bilah tinta di bawah layar berisi NM., 4 category, dan Cari;
+  ≤1080px category diringkas jadi tombol "Category ▾" yang membuka menu.
+- **Beranda (v2, mengikuti mockup pengguna):** Kabar singkat (4 item bergambar) → Sorotan besar dengan
+  kotak teks kertas → Terbaru (grid 3 kolom, `KartuRingkas`) → satu pita lime per category (judul,
+  "Lihat semua dari …", panel 3 artikel) → pita Wajib baca → formulir newsletter saja → footer gelap.
+  Sorotan = artikel bercentang `sorotan` terbaru (atau artikel terbaru); Wajib baca = bercentang `wajibBaca`,
+  dilengkapi artikel terpanjang hingga 3.
+- **Rail kiri** (`.block` + `.rail`) masih dipakai di halaman selain beranda.
 - **Halaman artikel** mengikuti ritme artikel It's Nice That: foto utama dulu, lalu judul, pengantar,
   info 2 kolom (penulis/tanggal/baca/seri + tag), teks 680px rata kiri di kolom 960px yang di tengah,
   kutipan di dalam paragraf, galeri dikumpulkan di akhir, kredit + bagikan, panel "Info lanjut +
@@ -67,8 +75,8 @@ src/styles/global.css   Semua gaya
 
 ### Yang harus DIHINDARI (pengguna menyebut versi awal "AI slop")
 Garis tebal dan bayangan offset di semua elemen, label huruf kapital mono di mana-mana, nomor category
-raksasa, pita warna penuh, tekstur halftone sebagai gambar, gradien, emoji, grid padat 3 kolom
-selebar layar. Ikuti bobot huruf ringan dan ruang kosong yang lega.
+raksasa, pita warna penuh selain dua pita beranda di atas, tekstur halftone sebagai gambar, gradien, emoji, grid padat 3 kolom
+tanpa ruang lega. Ikuti bobot huruf ringan dan ruang kosong yang lega.
 
 ## Konten
 Semua isi adalah **karangan/contoh**: judul artikel, nama tim redaksi, email @namamedia.id, alamat,

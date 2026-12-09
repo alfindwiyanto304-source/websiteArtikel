@@ -29,7 +29,16 @@ const byOrder = <D extends { order: number }>(list: { id: string; data: D }[]): 
 
 export const getCategories = async () => byOrder(await getCollection('category'));
 export const getSeries = async () => byOrder(await getCollection('series'));
-export const getKabar = async () => byOrder(await getCollection('kabar'));
+/** Kabar singkat; gambar (opsional) diperkecil ke WebP persegi. */
+export async function getKabar() {
+  const list = byOrder(await getCollection('kabar'));
+  return Promise.all(
+    list.map(async (k) => ({
+      ...k,
+      gambar: k.gambar ? (await getImage({ src: k.gambar, width: 192, height: 192, fit: 'cover', format: 'webp' })).src : undefined,
+    })),
+  );
+}
 export const getKontak = async () => byOrder(await getCollection('kontak'));
 export const getDisiplin = async () => byOrder(await getCollection('disiplin'));
 

@@ -46,6 +46,8 @@ const articles = defineCollection({
         date: z.coerce.date(),
         readingTime: z.number().int().positive(),
         sponsored: z.boolean().default(false),
+        sorotan: z.boolean().default(false),
+        wajibBaca: z.boolean().default(false),
         cover: gambarWajib(image),
         gallery: z.array(gambarWajib(image)).default([]),
         credit: z.string().optional(),
@@ -97,7 +99,8 @@ const daftar = (path: string) =>
 
 const kabar = defineCollection({
   loader: daftar('./src/data/kabar.json'),
-  schema: z.strictObject({ id: z.string(), order, title: z.string(), source: z.string(), age: z.string(), url: z.string() }),
+  schema: ({ image }) =>
+    z.strictObject({ id: z.string(), order, title: z.string(), source: z.string(), age: z.string(), url: z.string(), gambar: image().optional() }),
 });
 
 const kontak = defineCollection({

@@ -1,21 +1,17 @@
 ---
-import Logo from './Logo.astro';
-import { getCategories } from '../lib/content';
-import { categoryUrl } from '../lib/url';
-const categories = await getCategories();
+/** Header: Cari di kiri, logo + tagline di tengah, Menu di kanan. Di artikel, tengahnya berganti "Sedang membaca". */
+import { NAMA, TAGLINE_HEADER } from '../config';
 ---
 
 <header class="header" id="header">
-  <div class="wrap">
-    <Logo />
+  <div class="lebar header-isi">
+    <button type="button" class="header-btn" data-open="cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="txt">Cari</span></button>
+    <a class="header-logo" href="/">
+      <span class="logo">{NAMA}<em>.</em></span>
+      <span class="tagline">{TAGLINE_HEADER}</span>
+    </a>
     <div class="reading" aria-live="off"><span class="meta">Sedang membaca</span><b id="reading-title"></b></div>
-    <nav class="nav" aria-label="Category">
-      {categories.map((c) => <a href={categoryUrl(c.id)}>{c.name}</a>)}
-    </nav>
-    <div class="header-actions">
-      <button type="button" data-open="cari" aria-label="Cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="txt">Cari</span></button>
-      <button type="button" data-open="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span class="txt">Menu</span></button>
-    </div>
+    <button type="button" class="header-btn kanan" data-open="menu"><span class="txt">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
   </div>
   <div class="progress" id="progress"></div>
 </header>

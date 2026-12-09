@@ -1,123 +1,111 @@
 ---
 import Base from '../layouts/Base.astro';
-import Block from '../components/Block.astro';
-import Card from '../components/Card.astro';
-import ItemDaftar from '../components/ItemDaftar.astro';
-import Rail from '../components/Rail.astro';
+import KartuRingkas from '../components/KartuRingkas.astro';
 import { NAMA, TAGLINE } from '../config';
 import { getArticles, getCategories, getKabar } from '../lib/content';
-import { artikelUrl, categoryUrl, penulisUrl } from '../lib/url';
+import { artikelUrl, categoryUrl } from '../lib/url';
 
 const [artikel, kabar, categories] = await Promise.all([getArticles(), getKabar(), getCategories()]);
-const [utama] = artikel;
 
-/* tiap category: 4 artikel terbaru (artikel sudah terurut terbaru dulu) */
-const perCategory = categories.map((c) => ({ c, list: artikel.filter((a) => a.category.id === c.id).slice(0, 4) }));
+/* Sorotan: artikel bertanda "sorotan" yang terbaru, atau artikel terbaru. (artikel sudah terurut terbaru dulu) */
+const utama = artikel.find((a) => a.sorotan) ?? artikel[0];
+const terbaru = artikel.filter((a) => a !== utama).slice(0, 6);
 
-const wajib = [...artikel].sort((a, b) => b.readingTime - a.readingTime).slice(0, 6);
+/* Blok per category: 3 artikel terbaru */
+const perCategory = categories
+  .map((c) => ({ c, list: artikel.filter((a) => a.category.id === c.id).slice(0, 3) }))
+  .filter((x) => x.list.length);
 
-/* tanggal saat build; skrip di bawah memperbaruinya di browser */
-const now = new Date();
-const hari = now.toLocaleDateString('id-ID', { weekday: 'long', timeZone: 'Asia/Jakarta' });
-const hariIni = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', timeZone: 'Asia/Jakarta' });
+/* Wajib baca: tercentang dulu, sisanya diisi artikel terpanjang */
+const terpanjang = [...artikel].sort((a, b) => b.readingTime - a.readingTime);
+const wajib = [...new Set([...artikel.filter((a) => a.wajibBaca), ...terpanjang])].slice(0, 3);
 ---
 
-<Base page="beranda" title={`${NAMA} — ${TAGLINE}`} image={utama?.cover.src}>
-  <div class="wrap">
+<Base page="beranda" title={`${NAMA} — ${TAGLINE}`} image={utama?.ogImage ?? utama?.cover.src}>
 
-    <!-- Sorotan -->
-    <section class="lead" aria-label="Sorotan">
-      <div class="rail">
-        <span class="label">Sorotan</span>
-        <span class="meta" id="hari">{hari}</span>
-        <span class="tanggal" id="tanggal">{hariIni}</span>
-      </div>
-      <div class="lead-card" id="sorotan">
-        {utama && <>
-          <a href={artikelUrl(utama.slug)}>
-            <div class="mat"><img src={utama.cover.src} alt=""></div>
-            <h1>{utama.title}</h1>
-          </a>
-          <p class="standfirst">{utama.deck}</p>
-          <div class="meta">Oleh <a href={penulisUrl(utama.author.id)}>{utama.author.name}</a> · {utama.tanggal} · {utama.readingTime} menit baca</div>
-        </>}
+  <!-- Kabar singkat -->
+  <section class="lebar feed" aria-labelledby="h-kabar">
+    <div class="feed-head">
+      <h2 id="h-kabar">Kabar singkat</h2>
+    </div>
+    <ul class="feed-list">
+      {kabar.slice(0, 4).map((k) => (
+        <li><a href={k.url}>
+          <span class="feed-img">{k.gambar && <img src={k.gambar} alt="" width="96" height="96" loading="lazy">}</span>
+          <span class="feed-txt">
+            <span class="t">{k.title}</span>
+            <span class="meta"><span>{k.source}</span><span>{k.age}</span></span>
+          </span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Sorotan -->
+  {utama && (
+    <section class="lebar hero" aria-labelledby="h-sorotan">
+      <a href={artikelUrl(utama.slug)} class="hero-link">
+        <span class="hero-img"><img src={utama.cover.src} alt={utama.cover.alt ?? ''} fetchpriority="high"></span>
+        <span class="hero-box">
+          <span class="meta"><span class="aksen">Sorotan</span> · {utama.category.name}</span>
+          <h1 id="h-sorotan">{utama.title}</h1>
+          <span class="hero-deck">{utama.tanya ? `“${utama.tanya}” — ${utama.deck}` : utama.deck}</span>
+          <span class="meta">Oleh {utama.author.name} · {utama.tanggal} · {utama.readingTime} menit baca</span>
+        </span>
+      </a>
+    </section>
+  )}
+
+  <!-- Terbaru -->
+  <section class="lebar seksi" aria-labelledby="h-terbaru">
+    <div class="seksi-head">
+      <h2 id="h-terbaru">Terbaru</h2>
+      <a href="/arsip" class="tautan">Lihat semua</a>
+    </div>
+    <div class="grid-tiga">{terbaru.map((a) => <KartuRingkas article={a} />)}</div>
+  </section>
+
+  <!-- Satu blok per category -->
+  {perCategory.map(({ c, list }) => (
+    <section class="band band-category" id={c.id} aria-labelledby={`h-${c.id}`}>
+      <div class="lebar">
+        <h2 id={`h-${c.id}`}>{c.name}</h2>
+        <a class="band-link" href={categoryUrl(c.id)}>Lihat semua dari <span>{c.name}</span></a>
+        <div class="band-panel">{list.map((a) => <KartuRingkas article={a} ratio="1/1" tags={false} />)}</div>
       </div>
     </section>
+  ))}
 
-    <!-- Kabar singkat -->
-    <Block title="Kabar singkat" headingId="h-kabar" desc="Hal-hal yang sedang terjadi di luar sana, dikurasi setiap hari." wrapContent={false}>
-      <ul class="kabar" id="kabar">
-        {kabar.map((k) => (
-          <li><a href={k.url}>
-            <span class="t">{k.title}</span>
-            <span class="meta">{k.source}</span>
-            <span class="meta age">{k.age}</span>
-          </a></li>
+  <!-- Wajib baca -->
+  <section class="band band-wajib" aria-labelledby="h-wajib">
+    <div class="lebar">
+      <h2 id="h-wajib">Wajib baca</h2>
+      <div class="grid-tiga">
+        {wajib.map((a) => (
+          <article class="kartu">
+            <a href={artikelUrl(a.slug)} tabindex="-1" aria-hidden="true" class="kartu-gambar wajib-alas"><img src={a.cover.src} alt="" loading="lazy" width={a.cover.width} height={a.cover.height}></a>
+            <a class="kartu-judul" href={artikelUrl(a.slug)}><h3>{a.title}</h3></a>
+            <div class="meta">{a.category.name} · {a.readingTime} menit baca</div>
+          </article>
         ))}
-      </ul>
-    </Block>
-
-    <!-- Terbaru -->
-    <Block title="Terbaru" headingId="h-terbaru" desc="Tulisan terbaru dari semua category." link={{ href: '/arsip', text: 'Lihat semua' }} wrapContent={false}>
-      <div class="stagger" id="terbaru">{artikel.slice(1, 9).map((a) => <Card article={a} />)}</div>
-    </Block>
-  </div>
-
-  <!-- Promo: kirim karya -->
-  <div class="wrap" style="padding-bottom:88px">
-    <aside class="promo" aria-labelledby="h-promo">
-      <div class="img"><img src="https://picsum.photos/seed/kirim-karya/1200/900" alt="" loading="lazy"></div>
-      <div class="promo-text">
-        <span class="label">Panggilan terbuka</span>
-        <h2 id="h-promo">Punya karya yang perlu dilihat lebih banyak orang?</h2>
-        <p>Kirim ilustrasi, desain, foto, film, atau proyekmu. Redaksi membaca setiap kiriman.</p>
-        <a class="btn" href="/kirim-karya">Kirim karya</a>
-      </div>
-    </aside>
-  </div>
-
-  <div class="wrap">
-    {perCategory.map(({ c, list }, i) => (
-      <Block id={c.id} title={c.name} headingId={`h-${c.id}`} desc={c.description} link={{ href: categoryUrl(c.id), text: 'See All' }} style={i === 0 ? 'border-top:1px solid var(--garis)' : undefined} wrapContent={false}>
-        <div class="category">
-          <div class="cat-grid">{list.map((a) => <Card article={a} ratio="4/3" />)}</div>
-        </div>
-      </Block>
-    ))}
-
-    <Block title="Wajib baca" headingId="h-wajib" desc="Tulisan panjang pilihan redaksi." wrapContent={false}>
-      <ol class="wajib" id="wajib">{wajib.map((a) => <ItemDaftar article={a} />)}</ol>
-    </Block>
-  </div>
-
-  <!-- Newsletter -->
-  <section class="newsletter" aria-labelledby="h-nl">
-    <div class="wrap">
-      <div class="block">
-        <Rail title="Newsletter" headingId="h-nl" desc="Gratis. Berhenti kapan saja." />
-        <form class="nl-form" id="nl-form" novalidate>
-          <p class="intro">Lima karya terbaik pekan ini, satu esai, dan info lowongan, setiap Jumat pagi.</p>
-          <div class="nl-field">
-            <label class="sr-only" for="email">Alamat email</label>
-            <input id="email" name="email" type="email" placeholder="Alamat email" required>
-            <button type="submit">Langganan</button>
-          </div>
-          <div class="nl-opts">
-            <label><input type="checkbox" checked> Edisi Jumat <small>mingguan</small></label>
-            <label><input type="checkbox"> Lowongan kreatif <small>dua mingguan</small></label>
-            <label><input type="checkbox"> Undangan acara <small>sesekali</small></label>
-          </div>
-          <p class="nl-msg" role="status"></p>
-        </form>
       </div>
     </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="lebar nl-beranda" aria-labelledby="h-nl">
+    <h2 id="h-nl" class="sr-only">Newsletter</h2>
+    <form class="nl-form" novalidate>
+      <div class="nl-field">
+        <label class="sr-only" for="email">Alamat email</label>
+        <input id="email" name="email" type="email" placeholder="Alamat email" autocomplete="email" required>
+        <button type="submit">Langganan</button>
+      </div>
+      <p class="nl-msg" role="status"></p>
+    </form>
   </section>
 </Base>
 
 <script>
   import '../scripts/newsletter';
-
-  const now = new Date();
-  document.getElementById('hari')!.textContent = now.toLocaleDateString('id-ID', { weekday: 'long' });
-  document.getElementById('tanggal')!.textContent = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long' });
 </script>

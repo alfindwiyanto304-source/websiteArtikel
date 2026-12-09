@@ -38,7 +38,7 @@ Di Vercel, admin **belum aktif** sampai mode github disiapkan (lihat di bawah).
 | Artikel | Semua tulisan | `src/content/articles/*.md` |
 | Penulis | Tim redaksi | `src/data/authors/*.json` |
 | Seri | Rangkaian tulisan | `src/data/series/*.json` |
-| Kabar singkat, Kontak, Alamat studio | Data situs | `src/data/kabar.json`, `kontak.json`, `studio.json` |
+| Kabar singkat, Kontak, Alamat studio | Data situs | `src/data/kabar.json`, `kontak.json`, `studio.json` (gambar kabar di `src/assets/kabar/`) |
 
 Daftar **category** dan disiplin tidak diubah dari admin, tetapi dari file (lihat bagian *Category*).
 
@@ -52,7 +52,7 @@ Daftar **category** dan disiplin tidak diubah dari admin, tetapi dari file (liha
 4. **Foto utama:** *Unggah gambar*, lalu isi **Teks alt**. Isi **Kredit foto** bila perlu.
 5. Tulis **Isi artikel**. Gambar di tengah teks: tombol gambar di toolbar; kolom *Title* gambar
    menjadi keterangannya. Beri baris tersendiri untuk tiap gambar.
-6. Opsional: **Galeri**, **Info lanjut**, **SEO**.
+6. Opsional: **Galeri**, **Info lanjut**, **SEO**, centang **Sorotan beranda** / **Wajib baca**.
 7. Klik **Create**.
 
 Aturan yang **tidak** dicegah admin tetapi menggagalkan build:
@@ -72,12 +72,14 @@ Catatan:
   isinya tersimpan utuh.
 - Menyimpan artikel lama merapikan gaya penulisan YAML-nya (tanda kutip, bentuk daftar). Nilainya sama.
 - Tanggal di masa depan **tetap langsung terbit**; belum ada draf atau jadwal terbit.
-- Urutan artikel mengikuti tanggal terbit. Sorotan beranda selalu artikel terbaru.
+- Urutan artikel mengikuti tanggal terbit.
+- **Sorotan beranda:** artikel bercentang *Sorotan beranda* yang paling baru; bila tidak ada, artikel terbaru.
+- **Wajib baca:** artikel bercentang *Wajib baca* (terbaru dulu, maks. 3); sisanya diisi otomatis dengan
+  artikel berwaktu baca terlama.
+- **Kabar singkat** boleh diberi gambar kecil (persegi); tanpa gambar tampil kotak abu.
 - **Kutipan jawaban** (`tanya`) opsional untuk semua category. Bila diisi, tampil di depan pengantar
   (kartu, halaman artikel, RSS); bila kosong, artikel tampil biasa.
-- Beranda menampilkan 4 artikel terbaru dari tiap category.
-- Strip atas menautkan seri `obrolan-studio` dan `talenta-baru`. Jangan hapus keduanya, atau ubah
-  tautannya di `src/layouts/Base.astro`.
+- Beranda menampilkan 3 artikel terbaru dari tiap category.
 
 ## Category
 
@@ -93,8 +95,8 @@ Setiap artikel punya **satu** category (wajib). Daftarnya ada di `src/data/categ
 Yang tersimpan di file artikel adalah **nama** (`category: Advice + Resources`); slug dipakai untuk alamat halaman.
 
 Tempat category tampil, semuanya otomatis dari `category.json`: pilihan di admin, header, menu layar penuh,
-footer, filter di Arsip, sitemap, RSS, dan beranda (satu blok per category berisi 4 artikel terbaru
-dengan tautan "See All").
+footer, bilah mengambang, filter di Arsip, sitemap, RSS, dan beranda (satu pita per category berisi
+3 artikel terbaru dengan tautan "Lihat semua dari …").
 
 Halaman `/category/[slug]` memakai tampilan yang sama dengan Arsip, artikel terbaru dulu, **12 per halaman**
 (halaman berikutnya di `/category/[slug]/2`; jumlahnya di `PER_HALAMAN`, `src/lib/content.ts`).
@@ -191,8 +193,8 @@ src/
   data/                 authors/, series/, category, kabar, kontak, studio, disiplin
   assets/               Gambar (unggahan admin masuk ke assets/articles/ dan assets/authors/)
   keystatic/            Kolom kustom admin (tanggal WIB, penghitung karakter)
-  layouts/Base.astro    <head>, meta SEO, strip atas, header, menu, cari, footer
-  components/           Header, MenuOverlay, SearchOverlay, Footer, Card, Block, Rail, Tags, ShareLinks, dll.
+  layouts/Base.astro    <head>, meta SEO, header, bilah category, menu, cari, footer
+  components/           Header, BilahCategory, MenuOverlay, SearchOverlay, Footer, Card, KartuRingkas, Block, Rail, Tags, ShareLinks, dll.
   scripts/              JavaScript browser (menu, cari, progres baca, salin tautan, formulir)
   lib/                  Pembaca konten, pembuat URL, data terstruktur (jsonld.ts)
   pages/                Satu file per halaman, plus rss.xml, sitemap.xml, robots.txt
@@ -238,7 +240,8 @@ Keystatic menolak membuka file yang punya kolom tak terdaftar.
 | Domain / URL situs | `site` di `astro.config.mjs` (canonical, Open Graph, sitemap, robots, RSS, data terstruktur ikut) |
 | Nama media | `NAMA` di `src/config.ts` |
 | Teks halaman (tentang, beriklan, privasi, dll.) | `src/pages/*.astro` |
-| Teks rail di beranda | `src/pages/index.astro` |
+| Judul bagian beranda | `src/pages/index.astro` |
+| Tagline di bawah logo | `TAGLINE_HEADER`, `src/config.ts` |
 | Email `@namamedia.id` di teks halaman | cari `namamedia.id` di `src/` |
 
 Semua nama orang, email, alamat, dan teks saat ini adalah karangan. Formulir newsletter dan kirim

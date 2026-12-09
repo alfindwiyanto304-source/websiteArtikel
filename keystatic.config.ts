@@ -80,6 +80,14 @@ export default config({
         date: tanggalWib({ label: 'Tanggal terbit' }),
         readingTime: fields.integer({ label: 'Lama baca (menit)', validation: { isRequired: true, min: 1 } }),
         sponsored: fields.checkbox({ label: 'Konten bersponsor' }),
+        sorotan: fields.checkbox({
+          label: 'Sorotan beranda',
+          description: 'Foto besar di bawah kabar singkat. Bila beberapa dicentang, dipakai yang terbaru. Tidak ada yang dicentang = artikel terbaru.',
+        }),
+        wajibBaca: fields.checkbox({
+          label: 'Wajib baca',
+          description: 'Tiga artikel tercentang terbaru tampil di blok Wajib baca beranda. Kurang dari tiga = ditambah artikel terpanjang.',
+        }),
 
         cover: fields.object(
           {
@@ -152,7 +160,13 @@ export default config({
       format: { data: 'json' },
       schema: {
         items: fields.array(
-          fields.object({ title: teksWajib('Judul'), source: teksWajib('Sumber'), age: teksWajib('Umur, mis. "3 j" atau "1 h"'), url: teksWajib('URL') }),
+          fields.object({
+            title: teksWajib('Judul'),
+            source: teksWajib('Sumber'),
+            age: teksWajib('Umur, mis. "3 j" atau "1 h"'),
+            url: teksWajib('URL'),
+            gambar: fields.image({ label: 'Gambar kecil (opsional)', description: 'Tampil persegi di beranda.', directory: 'src/assets/kabar', publicPath: '../assets/kabar/' }),
+          }),
           { label: 'Kabar', itemLabel: (p) => p.fields.title.value || 'Kabar baru' },
         ),
       },

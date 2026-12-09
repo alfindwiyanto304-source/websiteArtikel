@@ -4,10 +4,10 @@ import Header from '../components/Header.astro';
 import MenuOverlay from '../components/MenuOverlay.astro';
 import SearchOverlay from '../components/SearchOverlay.astro';
 import Footer from '../components/Footer.astro';
+import BilahCategory from '../components/BilahCategory.astro';
 import { DESKRIPSI, GAMBAR_BERBAGI, NAMA } from '../config';
 import { getStudio } from '../lib/content';
 import { graph, type Crumb } from '../lib/jsonld';
-import { seriUrl } from '../lib/url';
 
 interface Props {
   page: string;
@@ -65,21 +65,13 @@ const ld = graph(Astro.site!, await getStudio(), crumbs, jsonLd);
   <!-- #shell-top memakai display: contents supaya header sticky berfungsi -->
   <div id="shell-top">
     <a class="sr-only" href="#konten">Lompat ke konten</a>
-    <div class="utility">
-      <div class="wrap">
-        <a href="/kirim-karya">Kirim karya</a>
-        <a href={seriUrl('obrolan-studio')}>Obrolan Studio</a>
-        <a href={seriUrl('talenta-baru')}>Talenta Baru 2027</a>
-        <a href="/newsletter">Newsletter</a>
-        <span>Arsip kreatif Indonesia, sejak 2026</span>
-      </div>
-    </div>
     <Header />
     <MenuOverlay />
     <SearchOverlay />
   </div>
 
   <main id="konten"><slot /></main>
+  <BilahCategory />
 
   <div id="shell-bottom"><Footer /></div>
 </body>
